@@ -3377,7 +3377,6 @@ function boardRows(){
   rows.push({ name:(S.profile.name||"You"), you:true, idx:st.idx, season:seasonRP(), lvl:levelFor(st.xp).lvl });
   var real=(typeof CLOUD!=="undefined"&&CLOUD.board())||[];
   real.forEach(function(r){ rows.push({ name:r.name||"Player", real:true, idx:r.idx, season:r.season_rp, lvl:r.lvl }); });
-  RIVALS.forEach(function(r){ var sp=Math.round(r.perWeek*daysIn/7); rows.push({ name:r.name, bot:true, desc:r.desc, idx:Math.min(20,Math.floor(sp/TIER_RP)), season:sp, lvl:1+Math.floor(sp/120) }); });
   rows.sort(function(a,b){ return b.season-a.season; });
   return rows;
 }
@@ -4366,7 +4365,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.01-1634";
+var APP_VERSION="2026.12.01-1812";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
