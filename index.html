@@ -3077,7 +3077,7 @@ function rTrain(){
   h+=slotsHtml(d);
   if(log&&log.done&&day){ h+=doneHtml(d,day,log)+nextHtml(d)+'<details class="card"><summary>Training analysis</summary>'+analysisHtml()+'</details>'; $("#v-train").innerHTML=h; trWire(d,null); slotsWire(d); return; }
   h+='<div class="card tsess">'+(slot?'<div class="kicker" style="margin-bottom:6px">Extra session · not ranked</div>':'')+'<label for="daySel">Session</label><select id="daySel"><option value="">Rest day</option>'+pl.days.map(function(x){ return '<option'+(day&&x.title===day.title?" selected":"")+'>'+esc(x.title)+'</option>'; }).join("")+'</select>';
-  if(day) h+='<div class="prog3"><div class="pb"><i style="width:'+(planned?doneN/planned*100:0)+'%"></i></div><span>'+doneN+' of '+planned+' sets</span></div><p class="small muted" style="margin:8px 0 0">'+esc(day.rir||"")+' · '+(slot?"Extra":st.placements<RP_RULES.placements?"Placement: double RP":"Entry "+RP_RULES.entryBy(st.idx)+" RP")+'</p>'+(doneN?'<div class="tsx"><button class="soft sm" id="pipBtn"'+(PIP.ok()?'':' aria-disabled="true"')+'>Pop-out timer</button><span class="small muted" id="tElapsed"></span></div>':'');
+  if(day) h+='<div class="prog3"><div class="pb"><i style="width:'+(planned?doneN/planned*100:0)+'%"></i></div><span>'+doneN+' of '+planned+' sets · about '+estMin(day,d)+' min</span></div><p class="small muted" style="margin:8px 0 0">'+esc(day.rir||"")+' · '+(slot?"Extra":st.placements<RP_RULES.placements?"Placement: double RP":"Entry "+RP_RULES.entryBy(st.idx)+" RP")+'</p>'+(doneN?'<div class="tsx"><button class="soft sm" id="pipBtn"'+(PIP.ok()?'':' aria-disabled="true"')+'>Pop-out timer</button><span class="small muted" id="tElapsed"></span></div>':'');
   else h+='<p class="small muted" style="margin:8px 0 0">Recovery day. Walk, sleep and hit protein.</p>';
   h+='</div>';
   if(d===today()) h+=bwQuick(d);
@@ -3094,7 +3094,7 @@ function rTrain(){
         h+='<div class="s3'+(isDone?' done':'')+'"><span class="sn">'+(i+1)+'</span><button class="sval" data-edit="'+key+'" aria-label="Edit set '+(i+1)+'">'+setLabel(s,p,day.tendon)+'</button><button class="chk'+(t3.just===d+"|"+key?' pop':'')+'" data-chk="'+key+'" aria-pressed="'+isDone+'" aria-label="'+(isDone?"Undo":"Complete")+' set '+(i+1)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
         if(t3.open===d+"|"+key) h+=editorHtml(s,p,isDone,key);
       }
-      h+='</div><div class="setbtns"><button class="addset" data-addset="'+ei+'">+ Add set</button>'+(n>Math.max(1,got.length)?'<button class="addset rm" data-rmplan="'+ei+'">− Remove set</button>':'')+'</div></div>';
+      h+='</div><div class="setbtns"><button class="addset" data-addset="'+ei+'">+ Add set</button>'+(n>1||got.length?'<button class="addset rm" data-rmplan="'+ei+'" aria-label="Remove a set from '+esc(e.n)+'">− Remove set</button>':'')+'</div></div>';
     });
     h+='<details class="card"><summary>Notes'+(day.tendon?' and tendon pain':'')+'</summary>'+(day.tendon?'<label for="pain" style="margin-top:10px">Worst tendon pain today, 0 to 10</label><input id="pain" type="number" min="0" max="10" inputmode="numeric" value="'+esc(log&&log.pain)+'">':'')+'<label for="tNote" style="margin-top:10px">Notes</label><textarea id="tNote">'+esc(log&&log.note)+'</textarea>'+(log?'<button class="soft" id="tDel" style="margin-top:10px">Delete this log</button>':'')+'</details>';
     h+='<div class="tfoot"><button class="acc big" id="tDone"'+(doneN?"":" disabled")+'>'+(doneN?(doneN>=planned?"Finish session":"Finish session ("+doneN+"/"+planned+")"):"Check a set to start")+'</button></div>';
@@ -3151,7 +3151,11 @@ function trWire(d,day){
     if(slot){ saveLocal(); SFX.complete(); rTrain(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ var c=document.querySelector(".donecard"); if(c) VFX.burst(c,{n:34,power:7,ring:8}); toast("Extra session complete"); },120); return; }
     mark("train",d); rTrain(); window.scrollTo({top:0}); showResult(d); };
   if($("#tDel")) $("#tDel").onclick=function(){ if(slot){ moreOf(d).splice(slot-1,1); setSlot(d,0); saveLocal(); } else { delete S.train[d]; mark("train",d); } t3.open=""; rTrain(); toast("Log deleted"); };
-  document.querySelectorAll("[data-rmplan]").forEach(function(b){ b.onclick=function(){ var e=day.ex[+b.dataset.rmplan], k=d+"|"+e.n; t3.extra[k]=(t3.extra[k]||0)-1; SFX.uncheck(); rer(); }; });
+  // remove the last unticked set; if every set is ticked, delete the last logged one
+  document.querySelectorAll("[data-rmplan]").forEach(function(b){ b.onclick=function(){ var e=day.ex[+b.dataset.rmplan], k=d+"|"+e.n, p=exPlan(e), got=sets(e), n=Math.max(p.n+(t3.extra[k]||0),got.length);
+    if(n>got.length){ t3.extra[k]=(t3.extra[k]||0)-1; }
+    else { got.pop(); if(!got.length) delete L().ex[e.n]; t3.extra[k]=(t3.extra[k]||0)-1; save(); toast("Set removed"); }
+    t3.open=""; SFX.uncheck(); rer(); }; });
   if($("#pipBtn")) $("#pipBtn").onclick=function(){ if(!PIP.ok()){ toast(PIP.why()); return; } pipWorkout(d); };
   var lg0=curLog(d); if($("#tElapsed")&&lg0&&lg0.t0){ var upd=function(){ var el=$("#tElapsed"); if(!el){ clearInterval(T3().etIv); return; } el.textContent=fmtClock((Date.now()-lg0.t0)/1000)+" elapsed"; }; clearInterval(t3.etIv); upd(); t3.etIv=setInterval(upd,1000); }
 }
@@ -3726,8 +3730,9 @@ function slotsWire(d){
 // ---------- lean mode: fewer exercises, fewer sets, pushed harder ----------
 var LEAN={ full:{n:0,lab:"Full",sub:"Every exercise in your style"}, lean:{n:3,lab:"Lean",sub:"3 exercises, 2 hard sets each"}, min:{n:2,lab:"Minimal",sub:"2 exercises, 2 hard sets each"} };
 function isHeavyCompound(n){ return /squat|deadlift|bench press|overhead press|military|barbell row|bent-over row|pendlay|clean|snatch|good morning|rack pull/i.test(n)&&!/goblet|split|machine|smith/i.test(n); }
+function leanMode(){ return (S&&S.profile&&S.profile.lean)||"lean"; } // shorter sessions are the default
 function applyLean(days){
-  var mode=(S&&S.profile&&S.profile.lean)||"full", N=(LEAN[mode]||LEAN.full).n;
+  var mode=leanMode(), N=(LEAN[mode]||LEAN.full).n;
   if(!N) return days;
   return days.map(function(d){
     if(d.cardioDay||d.tendon||!d.ex||d.ex.length<=N) return d.ex&&!d.cardioDay&&!d.tendon?leanSets(d,d.ex):d;
@@ -3740,7 +3745,7 @@ function applyLean(days){
   });
 }
 function leanSets(d,ex){
-  var mode=(S&&S.profile&&S.profile.lean)||"full";
+  var mode=leanMode();
   if(mode==="full") return Object.assign({},d,{ ex:ex });
   return Object.assign({},d,{ rir:"Last set to failure (heavy barbell lifts: stop 1 rep short)", ex:ex.map(function(e){
     if(e.cardio) return e;
@@ -3751,7 +3756,7 @@ function leanSets(d,ex){
   }) });
 }
 function leanCard(){
-  var mode=S.profile.lean||"full";
+  var mode=leanMode();
   return '<div class="card" id="leanCard"><div class="exh"><h3>Session size</h3><span class="small muted">'+esc(LEAN[mode].lab)+'</span></div><p class="small muted" style="margin:4px 0 10px">Less but harder. Lean and Minimal keep your top exercises, cut to 2 hard sets each, and push the last set close to failure. Doing it every week matters more than doing a lot.</p><div class="segrow" role="radiogroup" aria-label="Session size">'+
     Object.keys(LEAN).map(function(k){ return '<button role="radio" aria-checked="'+(k===mode)+'" data-lean="'+k+'"><b>'+LEAN[k].lab+'</b><small>'+LEAN[k].sub+'</small></button>'; }).join("")+
     '</div><p class="note">Research shows going to failure adds only a little over stopping 1 to 2 reps short, and more weekly sets still build more muscle. So Minimal trades some growth for consistency. Heavy barbell lifts stop 1 rep short for safety, and under-18s stop 2 to 3 reps short.</p></div>';
@@ -3949,6 +3954,12 @@ var CARDIO=(function(){
   }
   return { open:open, view:view, metFor:metFor, keytel:keytel, corr:corr };
 })();
+
+// rough session length: about 40 s per working set plus the planned rest between sets
+function restSec(r){ r=String(r||""); var m=/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+(?:\.\d+)?\s*)?min/i.exec(r); if(m) return +m[1]*60; m=/(\d+)\s*(?:[–-]\s*\d+\s*)?s\b/i.exec(r); return m?+m[1]:75; }
+function estMin(day,d){ if(!day||!day.ex) return 0; var t=0, t3=T3();
+  day.ex.forEach(function(e){ var p=exPlan(e), n=Math.max(1,p.n+((t3.extra||{})[d+"|"+e.n]||0)); t+=n*40+(n-1)*restSec(e.rest)+60; });
+  return Math.max(5,Math.round(t/60/5)*5); }
 
 // ---------- Cloud: sign-in, sync, real leaderboard, referrals, notifications (Supabase) ----------
 var CLOUD=(function(){
@@ -4204,7 +4215,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.11.30-1612";
+var APP_VERSION="2026.12.01-1605";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
