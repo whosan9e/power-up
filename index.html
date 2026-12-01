@@ -886,10 +886,95 @@ body::before{opacity:1;height:70vh}
 body{background:transparent}
 .fig .eqt{display:none}
 .bigfig .fig .eqt{display:inline}
+/* ===================== v5: live wallpaper, glass buttons, cleaner surfaces ===================== */
+:root{ --gA:#5ab4ff; --gB:#8a5cff; --glassbtn:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 56%),linear-gradient(135deg,var(--gA),var(--gB));
+  --holo:linear-gradient(115deg,#7cc8ff 0%,#8a8cff 45%,#a86bff 75%,#d39bff 100%);
+  --surf:linear-gradient(180deg,rgba(26,24,42,.72),rgba(14,13,24,.72)); }
+:root[data-theme=light]{ --surf:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.66)); }
+@media (prefers-color-scheme:light){ :root:not([data-theme=dark]){ --surf:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.66)); } }
+
+/* live wallpaper: slow drifting light under a faint crystal layer; transform and opacity only */
+body::before{display:none}
+.wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,#0d0c1c 0%,var(--bg) 60%)}
+:root[data-theme=light] .wall{background:radial-gradient(120% 80% at 50% 0%,#eef0ff 0%,var(--bg) 60%)}
+.wall i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.wall .w1{width:110vmax;height:110vmax;left:-45vmax;top:-55vmax;background:radial-gradient(closest-side,rgba(90,180,255,.30),rgba(90,180,255,0) 70%);animation:wall1 28s ease-in-out infinite alternate}
+.wall .w2{width:100vmax;height:100vmax;right:-50vmax;top:-10vmax;background:radial-gradient(closest-side,rgba(138,92,255,.30),rgba(138,92,255,0) 70%);animation:wall2 34s ease-in-out infinite alternate}
+.wall .w3{width:90vmax;height:90vmax;left:-20vmax;bottom:-60vmax;background:radial-gradient(closest-side,rgba(210,140,255,.16),rgba(210,140,255,0) 70%);animation:wall3 40s ease-in-out infinite alternate}
+.wall .wc{inset:-20%;border-radius:0;width:auto;height:auto;background:var(--crystal) 50% 0/max(820px,150vmax) auto repeat;opacity:.38;
+  -webkit-mask-image:radial-gradient(120% 70% at 50% 0%,#000 0%,rgba(0,0,0,.5) 45%,transparent 80%);mask-image:radial-gradient(120% 70% at 50% 0%,#000 0%,rgba(0,0,0,.5) 45%,transparent 80%);animation:wallc 60s linear infinite}
+.wall .wg{inset:0;border-radius:0;width:auto;height:auto;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.06) 45%,transparent 60%) 0 0/250% 100%;animation:wallg 14s ease-in-out infinite}
+:root[data-theme=light] .wall .wc{opacity:.5}
+:root[data-theme=light] .wall .w1,:root[data-theme=light] .wall .w2{opacity:.6}
+@keyframes wall1{to{transform:translate3d(22vw,18vh,0) scale(1.15)}}
+@keyframes wall2{to{transform:translate3d(-26vw,22vh,0) scale(1.1)}}
+@keyframes wall3{to{transform:translate3d(30vw,-20vh,0) scale(1.2)}}
+@keyframes wallc{0%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-3%,2%,0) rotate(1.5deg)}100%{transform:translate3d(0,0,0) rotate(0deg)}}
+@keyframes wallg{0%,100%{transform:translate3d(-30%,0,0)}50%{transform:translate3d(30%,0,0)}}
+@media (prefers-reduced-motion:reduce){.wall i{animation:none!important}}
+
+/* surfaces: frosted fill without live blur so the moving wallpaper stays smooth */
+.card,.hero,details.card{background:var(--surf);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px -34px rgba(0,0,0,.95);border-radius:22px}
+:root[data-theme=light] .card,:root[data-theme=light] .hero,:root[data-theme=light] details.card{border-color:rgba(30,20,80,.07)}
+.statusbar,nav.tabs{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.hello{font:650 22px/1.25 var(--fb);letter-spacing:-.02em;margin:14px 4px 10px;color:var(--ink)}
+
+/* glass buttons */
+button.acc,.btn.acc,.gbtn.main,.cambtn.main{background:var(--glassbtn);color:#fff;border:1px solid rgba(255,255,255,.36);text-shadow:0 1px 1px rgba(20,10,70,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 10px 24px rgba(255,255,255,.12),inset 0 -12px 22px rgba(30,10,100,.28),0 18px 40px -16px rgba(123,97,255,.75)}
+:root[data-theme=light] button.acc,:root[data-theme=light] .gbtn.main,:root[data-theme=light] .cambtn.main{color:#fff;background:var(--glassbtn)}
+@media (prefers-color-scheme:light){ :root:not([data-theme=dark]) button.acc,:root:not([data-theme=dark]) .gbtn.main,:root:not([data-theme=dark]) .cambtn.main{color:#fff;background:var(--glassbtn)} }
+button.acc:disabled{background:rgba(255,255,255,.08);color:var(--ink3);text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-color:rgba(255,255,255,.08)}
+button.soft,.ibtn,.gear,.pick,.slot,.segrow button,.addset,.quest,.seg button,.chk{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -16px rgba(0,0,0,.8)}
+:root[data-theme=light] button.soft,:root[data-theme=light] .ibtn,:root[data-theme=light] .pick,:root[data-theme=light] .slot,:root[data-theme=light] .chk{background:linear-gradient(180deg,#fff,rgba(255,255,255,.7));border-color:rgba(30,20,80,.1)}
+.ibtn,.gear{border-radius:14px}
+.s3.done .chk{background:var(--glassbtn);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -12px rgba(123,97,255,.8)}
+.s3.done .chk svg{stroke:#fff}
+.s3.done .sval{background:linear-gradient(135deg,rgba(90,180,255,.14),rgba(138,92,255,.14));border-color:rgba(138,140,255,.28)}
+.slot.on,.pick.on,.segrow button[aria-checked=true],.style[aria-pressed=true],.opt[aria-pressed=true],.fchip[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)) padding-box,linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--holo) border-box;border:1.5px solid transparent;color:var(--ink)}
+.style[aria-pressed=true] *,.opt[aria-pressed=true] *{color:inherit}
+nav.tabs button[aria-selected=true] svg{filter:drop-shadow(0 0 8px rgba(138,140,255,.8))}
+.donechk{background:var(--glassbtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 28px -10px rgba(123,97,255,.8)}
+.donechk svg{stroke:#fff}
+
+/* verse of the day */
+.verse{position:relative;margin:4px 0 14px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(90,180,255,.10),rgba(138,92,255,.10));border:1px solid rgba(160,150,255,.18)}
+.verse p{margin:6px 0 6px;font:500 16px/1.45 var(--fb);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.verse span{font:600 12.5px var(--fb);color:var(--ink2)}
+
+/* session progress */
+.sprog{display:flex;align-items:center;gap:14px;margin-top:14px}
+.pring{--p:0;flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gA) 0,var(--gB) calc(var(--p)*1%),rgba(255,255,255,.09) calc(var(--p)*1%));position:relative}
+.pring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg2)}
+.pring b{position:relative;font:700 18px var(--fb);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.pring small{font-size:11px;font-weight:600;color:var(--ink2);margin-left:1px}
+.sptxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sptxt b{font:650 16px var(--fb)}
+.sptxt span{font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.sptxt i{font-style:normal;color:var(--ink)}
+.sstog{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;min-height:34px;padding:5px 12px 5px 6px;border-radius:999px;font:600 13px var(--fb);color:var(--ink2)}
+.sstog i{width:30px;height:18px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;transition:background .2s}
+.sstog i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.sstog[aria-checked=true]{color:var(--ink)}
+.sstog[aria-checked=true] i{background:linear-gradient(135deg,var(--gA),var(--gB))}
+.sstog[aria-checked=true] i::after{transform:translateX(12px)}
+.sstag{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 6px;margin-right:6px;border-radius:7px;background:var(--glassbtn);color:#fff;font:700 11px var(--fb);vertical-align:2px}
+
+/* before and after tips */
+.tipcard summary{list-style:none;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.tipcard summary::-webkit-details-marker{display:none}
+.tipcard summary b{font:650 17px var(--fb)}
+.tips{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.tips li{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:baseline;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.tips li b{font:650 13.5px var(--fb)}
+.tips li span{font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.tsave{margin-top:10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(90,180,255,.10),rgba(138,92,255,.10));display:flex;flex-direction:column;gap:3px}
+.tsave b{font:650 14px var(--fb)}
+.tsave span{font-size:13.5px;line-height:1.45;color:var(--ink2)}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><svg class="lcur" preserveAspectRatio="none"><path fill-rule="evenodd"/></svg><div class="lfx"><i class="lb a"></i><i class="lb b"></i><i class="ld" style="--x:6%;--d:0.0s;--s:7.5s"></i><i class="ld" style="--x:14%;--d:2.1s;--s:9.0s"></i><i class="ld" style="--x:23%;--d:4.3s;--s:6.8s"></i><i class="ld" style="--x:31%;--d:1.2s;--s:8.4s"></i><i class="ld" style="--x:40%;--d:3.6s;--s:7.2s"></i><i class="ld" style="--x:49%;--d:0.6s;--s:9.6s"></i><i class="ld" style="--x:58%;--d:2.8s;--s:6.5s"></i><i class="ld" style="--x:66%;--d:5.0s;--s:8.8s"></i><i class="ld" style="--x:75%;--d:1.7s;--s:7.8s"></i><i class="ld" style="--x:84%;--d:3.9s;--s:9.2s"></i><i class="ld" style="--x:92%;--d:0.9s;--s:8.1s"></i><i class="ld" style="--x:19%;--d:6.1s;--s:8.0s"></i><i class="ld" style="--x:53%;--d:6.8s;--s:7.0s"></i><i class="ld" style="--x:88%;--d:5.6s;--s:7.4s"></i></div><div class="lwrap"><div class="l9"><div class="l9in"><canvas class="lglow"></canvas><canvas class="lund"></canvas><div class="lliq"><div class="llv"><i class="lw b"></i><i class="lw f"></i><i class="lbody"></i><i class="lbb" style="--x:78%;--d:0.00s;--s:1.90s;--r:2.4px"></i><i class="lbb" style="--x:86%;--d:0.70s;--s:2.40s;--r:1.6px"></i><i class="lbb" style="--x:74%;--d:1.30s;--s:2.10s;--r:1.9px"></i><i class="lbb" style="--x:82%;--d:0.35s;--s:2.80s;--r:1.3px"></i><i class="lbb" style="--x:30%;--d:1.00s;--s:2.60s;--r:1.7px"></i><i class="lbb" style="--x:55%;--d:0.20s;--s:2.20s;--r:1.5px"></i><i class="lbb" style="--x:90%;--d:1.60s;--s:2.00s;--r:2.0px"></i></div><i class="lsh"></i></div><canvas class="lov"></canvas></div></div></div><div class="ltxt">TRAIN9</div></div>
+<div class="wall" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="wc"></i><i class="wg"></i></div><div id="loader" aria-hidden="true"><svg class="lcur" preserveAspectRatio="none"><path fill-rule="evenodd"/></svg><div class="lfx"><i class="lb a"></i><i class="lb b"></i><i class="ld" style="--x:6%;--d:0.0s;--s:7.5s"></i><i class="ld" style="--x:14%;--d:2.1s;--s:9.0s"></i><i class="ld" style="--x:23%;--d:4.3s;--s:6.8s"></i><i class="ld" style="--x:31%;--d:1.2s;--s:8.4s"></i><i class="ld" style="--x:40%;--d:3.6s;--s:7.2s"></i><i class="ld" style="--x:49%;--d:0.6s;--s:9.6s"></i><i class="ld" style="--x:58%;--d:2.8s;--s:6.5s"></i><i class="ld" style="--x:66%;--d:5.0s;--s:8.8s"></i><i class="ld" style="--x:75%;--d:1.7s;--s:7.8s"></i><i class="ld" style="--x:84%;--d:3.9s;--s:9.2s"></i><i class="ld" style="--x:92%;--d:0.9s;--s:8.1s"></i><i class="ld" style="--x:19%;--d:6.1s;--s:8.0s"></i><i class="ld" style="--x:53%;--d:6.8s;--s:7.0s"></i><i class="ld" style="--x:88%;--d:5.6s;--s:7.4s"></i></div><div class="lwrap"><div class="l9"><div class="l9in"><canvas class="lglow"></canvas><canvas class="lund"></canvas><div class="lliq"><div class="llv"><i class="lw b"></i><i class="lw f"></i><i class="lbody"></i><i class="lbb" style="--x:78%;--d:0.00s;--s:1.90s;--r:2.4px"></i><i class="lbb" style="--x:86%;--d:0.70s;--s:2.40s;--r:1.6px"></i><i class="lbb" style="--x:74%;--d:1.30s;--s:2.10s;--r:1.9px"></i><i class="lbb" style="--x:82%;--d:0.35s;--s:2.80s;--r:1.3px"></i><i class="lbb" style="--x:30%;--d:1.00s;--s:2.60s;--r:1.7px"></i><i class="lbb" style="--x:55%;--d:0.20s;--s:2.20s;--r:1.5px"></i><i class="lbb" style="--x:90%;--d:1.60s;--s:2.00s;--r:2.0px"></i></div><i class="lsh"></i></div><canvas class="lov"></canvas></div></div></div><div class="ltxt">TRAIN9</div></div>
 <div class="wrap">
   <header class="statusbar">
     <div class="sbrow">
@@ -2429,6 +2514,7 @@ function rToday(){
   var d=today(), pl=planUI(d), st=LED(), lv=levelFor(st.xp), t=targets(), tot=dayTotals(d), L=S.train[d], done=!!(L&&L.ex&&Object.keys(L.ex).length), si=seasonInfo();
   var nm=(S.profile.name||"").split(" ")[0];
   var h='<p class="hello">'+(nm?"Hey "+esc(nm)+", ":"Hey, ")+(done?"mission cleared today. Nice work.":pl.day?"ready to level up?":"recovery day. Rest counts too.")+'</p>';
+  if(typeof verseCard==="function") h+=verseCard();
   h+='<div class="hero"><div class="heroB">'+badgeSVG(st.idx,92,{cls:"float"})+'</div><div class="heroT"><div class="kicker">Season '+si.num+' · '+si.daysLeft+' days left</div><h1 class="rk">'+esc(rankLabel(st.idx))+'</h1>'+rpBar(st)+
     '<div class="pills"><span class="coin rp"><i>⚡</i>'+seasonRP()+' RP</span><span class="coin xp"><i>★</i>Lv '+lv.lvl+'</span><span class="pill">🔥 '+st.streak+'</span><span class="pill">🛡 '+st.shields+'/2</span></div></div></div>'+weekRow(d);
   if(st.placements<RP_RULES.placements) h+='<div class="banner">Placements '+st.placements+'/'+RP_RULES.placements+'. Double RP until you are placed.</div>';
@@ -3077,16 +3163,17 @@ function rTrain(){
   h+=slotsHtml(d);
   if(log&&log.done&&day){ h+=doneHtml(d,day,log)+nextHtml(d)+'<details class="card"><summary>Training analysis</summary>'+analysisHtml()+'</details>'; $("#v-train").innerHTML=h; trWire(d,null); slotsWire(d); return; }
   h+='<div class="card tsess">'+(slot?'<div class="kicker" style="margin-bottom:6px">Extra session · not ranked</div>':'')+'<label for="daySel">Session</label><select id="daySel"><option value="">Rest day</option>'+pl.days.map(function(x){ return '<option'+(day&&x.title===day.title?" selected":"")+'>'+esc(x.title)+'</option>'; }).join("")+'</select>';
-  if(day) h+='<div class="prog3"><div class="pb"><i style="width:'+(planned?doneN/planned*100:0)+'%"></i></div><span>'+doneN+' of '+planned+' sets · about '+estMin(day,d)+' min</span></div><p class="small muted" style="margin:8px 0 0">'+esc(day.rir||"")+' · '+(slot?"Extra":st.placements<RP_RULES.placements?"Placement: double RP":"Entry "+RP_RULES.entryBy(st.idx)+" RP")+'</p>'+(doneN?'<div class="tsx"><button class="soft sm" id="pipBtn"'+(PIP.ok()?'':' aria-disabled="true"')+'>Pop-out timer</button><span class="small muted" id="tElapsed"></span></div>':'');
+  if(day) h+=sessProg(day,d,doneN,planned,log)+'<p class="small muted" style="margin:10px 0 0">'+esc(day.rir||"")+' · '+(slot?"Extra":st.placements<RP_RULES.placements?"Placement: double RP":"Entry "+RP_RULES.entryBy(st.idx)+" RP")+'</p>'+(doneN?'<div class="tsx"><button class="soft sm" id="pipBtn"'+(PIP.ok()?'':' aria-disabled="true"')+'>Pop-out timer</button><span class="small muted" id="tElapsed"></span></div>':'');
   else h+='<p class="small muted" style="margin:8px 0 0">Recovery day. Walk, sleep and hit protein.</p>';
   h+='</div>';
+  if(day&&!doneN&&!day.cardioDay&&d===today()) h+=preCard(d,day);
   if(d===today()) h+=bwQuick(d);
   if(day&&!log&&d<today()){ var sk=(S.profile.sick||{})[d]; h+='<div class="card small"><b>'+(sk?"Protected: marked sick or injured.":"Missed this one?")+'</b> '+(sk?"":"A missed session costs "+(-RP_RULES.missed)+" RP unless a shield covers it. Sick or injured days cost nothing.")+'<div class="row" style="margin-top:8px"><button class="soft" id="sickBtn">'+(sk?"Undo":"Mark sick or injured")+'</button></div></div>'; }
   if(day){
     var ex=(log&&log.ex)||{};
     day.ex.forEach(function(e,ei){
       var p=exPlan(e), got=(ex[e.n]&&ex[e.n].sets)||[], n=Math.max(p.n+(t3.extra[d+"|"+e.n]||0),got.length), full=got.length>=n;
-      h+='<div class="card ex3'+(full?' exdone':'')+'" data-exc="'+ei+'"><div class="exhd">'+figHtml(e.n)+'<div><div class="exn">'+esc(e.n)+'</div><div class="exs">'+esc(e.sets)+(e.rest&&!/^none$/i.test(e.rest)?' · Rest '+esc(e.rest):'')+'</div></div>'+(full?'<span class="exok" aria-label="Exercise done">✓</span>':'<span></span>')+'</div>';
+      h+='<div class="card ex3'+(full?' exdone':'')+'" data-exc="'+ei+'"><div class="exhd">'+figHtml(e.n)+'<div><div class="exn">'+(ssPair(day,ei)?'<span class="sstag">'+ssPair(day,ei)+'</span>':'')+esc(e.n)+'</div><div class="exs">'+esc(e.sets)+(e.rest&&!/^none$/i.test(e.rest)?' · Rest '+esc(e.rest):'')+'</div></div>'+(full?'<span class="exok" aria-label="Exercise done">✓</span>':'<span></span>')+'</div>';
       if(e.cue) h+='<details class="how"><summary>How to do it</summary>'+esc(e.cue)+'</details>';
       h+='<div class="sets3">';
       for(var i=0;i<n;i++){
@@ -3102,7 +3189,7 @@ function rTrain(){
   if(!day) h+=nextHtml(d);
   h+='<details class="card"><summary>Training analysis</summary>'+analysisHtml()+'</details>';
   $("#v-train").innerHTML=h; t3.just="";
-  trWire(d,day); slotsWire(d);
+  trWire(d,day); slotsWire(d); v5Wire(d);
 }
 function trWire(d,day){
   var t3=T3();
@@ -3344,6 +3431,7 @@ function acctCards(){
     (ps==="granted"&&S.profile.pushOn?'<div class="setrow2"><div><b>Push notifications</b><span>On for this phone</span></div><button class="soft" id="pTest">Send test</button></div>'
       :'<div class="setrow2"><div><b>Push notifications</b><span>'+(ps==="install"?"Add Train9 to your Home Screen first":ps==="denied"?"Blocked. Allow in iPhone Settings":ps==="unsupported"?"Needs iOS 16.4 or later":"Workout reminders, new seasons, invites")+'</span></div><button class="acc" id="pOn"'+(!u||ps==="install"||ps==="unsupported"?" disabled":"")+'>Turn on</button></div>')+
     '<div class="setrow2"><div><b>Reminder time</b><span>On training days you haven\'t logged</span></div><select id="remH" aria-label="Reminder time"'+(u?"":" disabled")+'>'+hrs+'</select></div>'+
+    '<div class="setrow2"><div><b>Daily Quran verse</b><span>A short verse each morning at 7 am</span></div><button class="sw" role="switch" id="vsSw" aria-label="Daily Quran verse" aria-checked="'+(pf.notify_verse!==false)+'"'+(u?"":" disabled")+'></button></div>'+
     '<div class="setrow2"><div><b>Email updates</b><span>New seasons, events and offers</span></div><button class="sw" role="switch" id="emSw" aria-label="Email updates" aria-checked="'+(!!pf.notify_email)+'"'+(u?"":" disabled")+'></button></div></div>';
   h+='<div class="card"><h3>Help</h3><div class="setrow2"><div><b>Report a problem</b><span>Bugs, freezes or anything that looks off</span></div><button class="soft" id="bugBtn">Report</button></div></div>';
   return h;
@@ -3364,6 +3452,7 @@ function acctWire(){
   if($("#pTest")) $("#pTest").onclick=function(){ CLOUD.testPush(); toast("Test sent. It should arrive in a few seconds."); };
   if($("#remH")) $("#remH").onchange=function(){ CLOUD.setPref({ reminder_hour:+this.value }); };
   sw("#emSw",function(v){ CLOUD.setPref({ notify_email:v, marketing_opt_in:v }); });
+  sw("#vsSw",function(v){ CLOUD.setPref({ notify_verse:v }); });
 }
 
 // ===================== onboarding: questions, physique, welcome =====================
@@ -3700,7 +3789,7 @@ function doneHtml(d,day,log){
   var rows=Object.keys(ex).map(function(n){ var ss=ex[n].sets||[], best=ss.reduce(function(a,s){ return num(s.w)*Math.max(1,num(s.r))>num(a.w)*Math.max(1,num(a.r))?s:a; },ss[0]||{});
     var top=(num(best.w)?r1(best.w)+' kg':'')+(num(best.r)?(num(best.w)?' × ':'')+r1(best.r)+' reps':num(best.t)?(num(best.w)?' × ':'')+r1(best.t)+' s':num(best.min)?r1(best.min)+' min':'');
     return '<li><span>'+esc(n)+'<small>'+ss.length+(ss.length===1?' set':' sets')+'</small></span><b>'+(top?'Best '+top:'')+'</b></li>'; }).join("");
-  return '<div class="card donecard"><div class="donehd"><span class="donechk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="kicker">Session complete</div><h3>'+esc(log.title||day.title)+'</h3><p class="small muted">'+logSets(log)+(logSets(log)===1?' set':' sets')+(mins>0&&mins<300?' · '+mins+' min':'')+'</p></div></div><ul class="donelist">'+rows+'</ul><button class="glink" id="tReopen">Edit this session</button></div>';
+  return '<div class="card donecard"><div class="donehd"><span class="donechk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="kicker">Session complete</div><h3>'+esc(log.title||day.title)+'</h3><p class="small muted">'+logSets(log)+(logSets(log)===1?' set':' sets')+(mins>0&&mins<300?' · '+mins+' min':'')+'</p></div></div><ul class="donelist">'+rows+'</ul><button class="glink" id="tReopen">Edit this session</button></div>'+(typeof postCard==="function"?postCard():"");
 }
 function nextHtml(d){
   var k=dayCounts(d);
@@ -3957,9 +4046,70 @@ var CARDIO=(function(){
 
 // rough session length: about 40 s per working set plus the planned rest between sets
 function restSec(r){ r=String(r||""); var m=/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+(?:\.\d+)?\s*)?min/i.exec(r); if(m) return +m[1]*60; m=/(\d+)\s*(?:[–-]\s*\d+\s*)?s\b/i.exec(r); return m?+m[1]:75; }
-function estMin(day,d){ if(!day||!day.ex) return 0; var t=0, t3=T3();
-  day.ex.forEach(function(e){ var p=exPlan(e), n=Math.max(1,p.n+((t3.extra||{})[d+"|"+e.n]||0)); t+=n*40+(n-1)*restSec(e.rest)+60; });
-  return Math.max(5,Math.round(t/60/5)*5); }
+// ===================== v5: verse of the day, workout progress and time, superset mode, before and after tips =====================
+var VERSES=[["94:5-6", "For indeed, with hardship comes ease. Indeed, with hardship comes ease."], ["2:286", "Allah does not burden a soul beyond what it can bear."], ["13:11", "Indeed, Allah will not change the condition of a people until they change what is in themselves."], ["2:153", "O you who believe, seek help through patience and prayer. Indeed, Allah is with the patient."], ["3:139", "So do not weaken and do not grieve, and you will be superior if you are believers."], ["65:3", "And whoever relies upon Allah, then He is sufficient for him."], ["53:39", "And that there is not for man except that for which he strives."], ["29:69", "And those who strive for Us, We will surely guide them to Our ways."], ["39:10", "Indeed, the patient will be given their reward without account."], ["2:195", "And do good. Indeed, Allah loves the doers of good."], ["7:31", "Eat and drink, but be not excessive. Indeed, He does not like those who are excessive."], ["20:114", "My Lord, increase me in knowledge."], ["94:7-8", "So when you have finished, then stand up and strive. And to your Lord direct your longing."], ["40:60", "Call upon Me; I will respond to you."], ["2:216", "Perhaps you dislike a thing and it is good for you. And Allah knows, while you know not."], ["12:87", "And do not despair of relief from Allah."], ["3:159", "When you have decided, then rely upon Allah. Indeed, Allah loves those who rely upon Him."], ["99:7", "So whoever does an atom's weight of good will see it."], ["3:200", "O you who believe, persevere and endure and remain steadfast, that you may succeed."], ["8:46", "And be patient. Indeed, Allah is with the patient."], ["16:97", "Whoever does righteousness, male or female, while a believer, We will surely cause them to live a good life."], ["3:146", "And Allah loves the steadfast."], ["47:7", "If you support Allah, He will support you and make your feet firm."], ["2:152", "So remember Me; I will remember you."], ["30:60", "So be patient. Indeed, the promise of Allah is truth."], ["11:115", "And be patient, for indeed Allah does not let the reward of the doers of good be lost."], ["55:13", "So which of the favours of your Lord would you deny?"], ["2:45", "And seek help through patience and prayer."]];
+function verseToday(){ if(typeof VERSES==="undefined"||!VERSES) return null; var d=today(), n=Math.floor((Date.parse(d+"T00:00:00Z")-Date.UTC(2026,0,1))/86400000); return VERSES[((n%VERSES.length)+VERSES.length)%VERSES.length]; }
+function verseCard(){ var v=verseToday(); if(!v) return ""; return '<div class="verse"><div class="kicker">Verse of the day</div><p>“'+esc(v[1])+'”</p><span>Quran '+esc(v[0])+'</span></div>'; }
+
+// ---------- time ----------
+function setSec(e){ return /hold|plank|carry|wall sit|isometric/i.test(e.n)?45:40; }
+function ssOn(){ return !!(S.profile&&S.profile.superset); }
+// pairs exercise 1 with 2 and 3 with 4 when superset mode is on (non-competing muscles work best)
+function ssPair(day,ei){ if(!ssOn()||!day||day.tendon||day.cardioDay) return ""; var n=day.ex.length; if(n<2) return ""; var g=Math.floor(ei/2), last=n%2===1&&ei===n-1; return last?"":String.fromCharCode(65+g)+(ei%2+1); }
+function exSecs(e,n){ return n*setSec(e)+Math.max(0,n-1)*restSec(e.rest)+60; }
+function estSec(day,d,onlyLeft,log){
+  if(!day||!day.ex) return 0; var t3=T3(), t=0, ex=(log&&log.ex)||{};
+  var left=function(e){ var p=exPlan(e), n=Math.max(1,p.n+((t3.extra||{})[d+"|"+e.n]||0)), got=((ex[e.n]||{}).sets||[]).length; return { n:n, rem:onlyLeft?Math.max(0,n-got):n }; };
+  if(ssOn()&&!day.tendon&&!day.cardioDay){
+    for(var i=0;i<day.ex.length;i+=2){ var a=day.ex[i], b=day.ex[i+1];
+      if(!b){ var la=left(a); t+=la.rem?exSecs(a,la.rem):0; continue; }
+      var A=left(a), B=left(b), m=Math.max(A.rem,B.rem); if(!m) continue;
+      // paired sets: work A, short rest, work B, short rest; each muscle still gets close to its normal recovery
+      t+=m*(setSec(a)+setSec(b))+ (2*m-1)*Math.max(45,Math.min(90,Math.round(Math.max(restSec(a.rest),restSec(b.rest))/2)))+90; }
+  } else day.ex.forEach(function(e){ var L=left(e); if(L.rem) t+=exSecs(e,L.rem); });
+  return t;
+}
+function estMin(day,d){ return Math.max(3,Math.round(estSec(day,d,false)/60)); }
+function sessProg(day,d,doneN,planned,log){
+  var pct=planned?Math.round(doneN/planned*100):0, left=Math.round(estSec(day,d,true,log)/60), tot=estMin(day,d), saved=0;
+  if(!ssOn()){ S.profile.superset=true; saved=tot-estMin(day,d); S.profile.superset=false; }
+  var ring='<div class="pring" style="--p:'+pct+'" role="img" aria-label="'+pct+' percent done"><b>'+pct+'<small>%</small></b></div>';
+  return '<div class="sprog">'+ring+'<div class="sptxt"><b>'+doneN+' of '+planned+' sets</b><span>'+(doneN?'<i id="tElapsed2">0:00</i> in · about '+left+' min left':'About '+tot+' min total')+'</span>'+
+    (day.tendon||day.cardioDay?'':'<button class="sstog" id="ssTog" role="switch" aria-checked="'+ssOn()+'"><i></i>Superset pairs'+(saved>0?' · saves ~'+saved+' min':'')+'</button>')+'</div></div>';
+}
+
+// ---------- before and after tips (general guidance, adults only for caffeine and creatine) ----------
+function kg(){ return num(S.profile.weight)||75; }
+function preCard(d,day){
+  var adult=typeof isAdult!=="function"||isAdult(), w=kg(), lo=Math.round(w*2/10)*10, hi=Math.min(400,Math.round(w*3/10)*10), hr=new Date().getHours();
+  var tips=adult?[
+    ["Caffeine", (hr>=15?'It\'s after 3 pm, so skip it or keep it small to protect your sleep. ':'')+'If you use it: '+lo+' to '+hi+' mg (2 to 3 mg per kg) about 30 to 60 minutes before. Keep the whole day under 400 mg. A strong coffee is about 100 to 150 mg, and most pre-workouts are 150 to 300 mg a scoop, so check the label.'],
+    ["Fuel", 'A normal meal 1 to 3 hours before, with carbs and some protein. Training first thing? A banana or toast is enough.'],
+    ["Water", 'About '+Math.round(w*6/50)*50+' ml in the 2 to 4 hours before, and sip during the session.'],
+    ["Creatine", '3 to 5 g a day, any time. It works from taking it daily, not from timing it.']
+  ]:[
+    ["Fuel", 'Eat a normal meal 1 to 3 hours before, or a banana if it\'s been longer.'],
+    ["Water", 'Drink water before and sip during your session.'],
+    ["Skip the stimulants", 'Caffeine, pre-workout and creatine aren\'t recommended under 18. Food, water and sleep do the job.']
+  ];
+  return '<details class="card tipcard" open><summary><span class="kicker">Before you start</span><b>Prep in 60 seconds</b></summary><ul class="tips">'+tips.map(function(t){ return '<li><b>'+t[0]+'</b><span>'+t[1]+'</span></li>'; }).join("")+'</ul>'+
+    '<div class="tsave"><b>Save time</b><span>Load your weights for the first two exercises before you start. Rest about 2 minutes on big lifts and 60 to 90 seconds on small ones. Turn on Superset pairs to work two muscles back to back.</span></div><p class="note">General guidance, not medical advice. Skip caffeine if you have a heart condition, high blood pressure, are pregnant or take medication that interacts with it.</p></details>';
+}
+function postCard(){
+  var adult=typeof isAdult!=="function"||isAdult(), w=kg(), p=Math.min(50,Math.max(20,Math.round(w*0.4/5)*5));
+  var tips=[
+    ["Protein", 'About '+p+' g in the next couple of hours (0.4 g per kg). Chicken, eggs, Greek yogurt or a shake.'],
+    ["Carbs", 'Add rice, potatoes, fruit or bread to refill your energy, especially if you train again tomorrow.'],
+    ["Vitamins", 'No need for extras if you eat well. Vitamin D is the common one to be low on if you\'re indoors a lot, so get a blood test before taking it.'],
+    ["Sleep", '7 to 9 hours. That\'s when the muscle you just trained actually grows.']
+  ];
+  if(adult) tips.splice(2,0,["Creatine", 'If you didn\'t take it earlier, 3 to 5 g now is fine.']);
+  return '<div class="card tipcard"><div class="kicker">After your session</div><ul class="tips">'+tips.map(function(t){ return '<li><b>'+t[0]+'</b><span>'+t[1]+'</span></li>'; }).join("")+'</ul></div>';
+}
+function v5Wire(d){
+  if($("#ssTog")) $("#ssTog").onclick=function(){ S.profile.superset=!ssOn(); mark("profile"); SFX.tap(); toast(ssOn()?"Superset pairs on":"Superset pairs off"); rTrain(); };
+  var lg=curLog(d), el=$("#tElapsed2"); if(el&&lg&&lg.t0){ var t3=T3(); clearInterval(t3.et2); var up=function(){ var x=$("#tElapsed2"); if(!x){ clearInterval(T3().et2); return; } x.textContent=fmtClock((Date.now()-lg.t0)/1000); }; up(); t3.et2=setInterval(up,1000); }
+}
 
 // ---------- Cloud: sign-in, sync, real leaderboard, referrals, notifications (Supabase) ----------
 var CLOUD=(function(){
@@ -4215,7 +4365,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.01-1605";
+var APP_VERSION="2026.12.01-1626";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
