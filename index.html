@@ -1159,6 +1159,159 @@ dialog.pedlg,dialog.pldlg{width:min(96vw,520px);max-height:92vh;overflow:auto}
 :root[data-theme=light][data-tier="4"] .wall,:root[data-theme=light][data-tier="5"] .wall,:root[data-theme=light][data-tier="6"] .wall,:root[data-theme=light][data-tier="7"] .wall{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--rk) 24%,#fff) 0%,var(--bg) 62%)}
 :root[data-theme=light][data-tier="4"] .wall .w1,:root[data-theme=light][data-tier="5"] .wall .w1,:root[data-theme=light][data-tier="6"] .wall .w1,:root[data-theme=light][data-tier="7"] .wall .w1,
 :root[data-theme=light][data-tier="4"] .wall .w2,:root[data-theme=light][data-tier="5"] .wall .w2,:root[data-theme=light][data-tier="6"] .wall .w2,:root[data-theme=light][data-tier="7"] .wall .w2{opacity:.85}
+/* ===================== v7: Liquid Glass. Neutral black glass, prism light on the edges, one quiet accent ===================== */
+/* Design read: dark luxe app UI, Apple-style liquid glass. Colour comes from light (prism edges) and from your rank, not from paint. */
+:root{
+  --bg:#040406; --bg2:#0c0c10; --ink:#f5f5f7; --ink2:#a3a3ad; --ink3:#6c6c76;
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.075); --glass3:rgba(255,255,255,.12); --spec:rgba(255,255,255,.16);
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.13);
+  --v:#ffffff; --v2:#f2f2f7; --vt:rgba(255,255,255,.055); --vt2:rgba(255,255,255,.12);
+  --aq:#9cf0d4; --aq2:#c4f7e5; --aqt:rgba(156,240,212,.09); --aqt2:rgba(156,240,212,.2);
+  --ok:#9cf0d4; --bad:#ff9a9a; --badt:rgba(255,154,154,.06); --warn:#ffd88a;
+  --acc1:#ffffff; --acc2:#e4e4ea; --glowA:rgba(255,255,255,.08); --glowB:rgba(255,255,255,.04);
+  --scrim:rgba(0,0,0,.6);
+  --surf:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025) 60%,rgba(255,255,255,.035));
+  --prism-edge:linear-gradient(118deg,rgba(255,110,150,.55) 0%,rgba(255,190,100,.5) 5%,rgba(255,245,130,.45) 9%,rgba(120,255,190,.45) 13%,rgba(110,200,255,.55) 18%,rgba(160,130,255,.5) 23%,rgba(255,255,255,.10) 34%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.16) 100%);
+  --prism:linear-gradient(90deg,#ff6e96,#ffbe64,#fff582,#78ffbe,#6ec8ff,#a082ff,#ff6ed2);
+  --holo:var(--prism);
+  --holo-soft:linear-gradient(115deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+  --gA:#ffffff; --gB:#e4e4ea;
+  --glassbtn:linear-gradient(180deg,#ffffff,#e6e6ec);
+  --r:22px;
+}
+:root.lt{
+  --bg:#eef0f4; --bg2:#e4e6ec; --ink:#0b0b10; --ink2:#5c5c68; --ink3:#8e8e99;
+  --glass:rgba(255,255,255,.55); --glass2:rgba(255,255,255,.7); --glass3:rgba(255,255,255,.85); --spec:rgba(255,255,255,.9);
+  --line:rgba(10,10,30,.07); --line2:rgba(10,10,30,.12);
+  --v:#0b0b10; --v2:#0b0b10; --vt:rgba(10,10,30,.045); --vt2:rgba(10,10,30,.09);
+  --aq:#178a6a; --aqt:rgba(23,138,106,.08); --aqt2:rgba(23,138,106,.2); --ok:#178a6a; --bad:#c43c3c; --badt:rgba(196,60,60,.05);
+  --acc1:#0b0b10; --acc2:#24242c;
+  --surf:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+  --prism-edge:linear-gradient(118deg,rgba(255,80,130,.55) 0%,rgba(255,170,60,.5) 5%,rgba(230,210,40,.45) 9%,rgba(40,210,140,.45) 13%,rgba(40,160,255,.55) 18%,rgba(130,90,255,.5) 23%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.6) 70%,rgba(255,255,255,.95) 100%);
+  --glassbtn:linear-gradient(180deg,#2b2b33,#0b0b10);
+  color-scheme:light;
+}
+
+/* ---------- surfaces: liquid glass with a prism rim ---------- */
+.card,.hero,.verse,.rkrow,.r3rw{position:relative;background:var(--surf);border:1px solid transparent;border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -1px 0 rgba(255,255,255,.025),0 30px 60px -42px rgba(0,0,0,.95)}
+.card::after,.hero::after,.verse::after,nav.tabs::after,.statusbar::after,dialog::after,.rkrow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:var(--prism-edge);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.8;z-index:0}
+:root.lt .card,:root.lt .hero,:root.lt .verse,:root.lt .rkrow{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(10,10,30,.04),0 24px 50px -36px rgba(10,10,40,.35)}
+.hero{overflow:hidden}
+/* a slow specular sweep across the hero glass */
+.hero::before{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.07) 48%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.07) 52%,transparent 58%);
+  transform:translate3d(-60%,0,0);animation:sheen 9s cubic-bezier(.45,0,.2,1) infinite;pointer-events:none;z-index:0}
+@keyframes sheen{0%,62%{transform:translate3d(-60%,0,0)}100%{transform:translate3d(60%,0,0)}}
+.hero>*{position:relative;z-index:1}
+.verse{background:var(--surf)}
+.verse .ar{color:var(--ink)}
+.banner{background:var(--glass);border:1px solid var(--line);color:var(--ink2)}
+.statusbar{position:relative;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid transparent;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -30px rgba(0,0,0,.9)}
+.rkstrip{background:var(--glass);border:1px solid var(--line)}
+.rkstrip .rkb i{background:var(--prism)}
+.rpbar{background:rgba(255,255,255,.07)}
+.rpbar i{background:linear-gradient(90deg,rgba(255,255,255,.75),#fff);box-shadow:0 0 14px rgba(255,255,255,.45)}
+:root.lt .rpbar{background:rgba(10,10,30,.08)}:root.lt .rpbar i{background:#0b0b10;box-shadow:none}
+
+/* ---------- nav: floating liquid glass capsule ---------- */
+nav.tabs{position:fixed;background:color-mix(in srgb,var(--bg) 50%,transparent);border:1px solid transparent;border-radius:30px;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -20px rgba(0,0,0,.9)}
+nav.tabs button{color:var(--ink3)}
+nav.tabs button[aria-selected=true]{color:var(--ink)}
+nav.tabs button[aria-selected=true] svg{color:var(--ink);filter:drop-shadow(0 0 8px rgba(255,255,255,.45))}
+nav.tabs button[aria-selected=true]::before{background:var(--prism);height:2px;width:22px;margin-left:-11px;box-shadow:0 0 10px rgba(255,255,255,.5)}
+:root.lt nav.tabs button[aria-selected=true] svg{filter:none}
+
+/* ---------- buttons ---------- */
+button,.btn{border-radius:999px}
+button.acc,.btn.acc,.gbtn.main,.cambtn.main{background:var(--glassbtn);color:#0b0b10;border:1px solid rgba(255,255,255,.85);text-shadow:none;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.08),inset 0 1px 0 #fff,0 12px 30px -14px rgba(255,255,255,.4)}
+:root.lt button.acc,:root.lt .btn.acc,:root.lt .gbtn.main,:root.lt .cambtn.main{background:var(--glassbtn);color:#fff;border-color:rgba(0,0,0,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px -14px rgba(10,10,30,.6)}
+button.acc:disabled{background:var(--glass);color:var(--ink3);border-color:var(--line);box-shadow:none}
+button.soft,.ibtn,.gear,.pick,.slot,.segrow button,.addset,.quest,.seg button,.chk{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+:root.lt button.soft,:root.lt .ibtn,:root.lt .gear,:root.lt .pick,:root.lt .slot,:root.lt .segrow button,:root.lt .chk{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));border-color:rgba(10,10,30,.08);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(10,10,30,.05)}
+button:active,.btn:active{transform:scale(.97)}
+.s3.done .chk{background:#fff;border-color:#fff;color:#0b0b10;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 22px -4px rgba(255,255,255,.7)}
+:root.lt .s3.done .chk{background:#0b0b10;color:#fff;border-color:#0b0b10;box-shadow:none}
+.sw[aria-checked=true]{background:#fff}
+.sw[aria-checked=true]::after{background:#0b0b10}
+:root.lt .sw[aria-checked=true]{background:#0b0b10}:root.lt .sw[aria-checked=true]::after{background:#fff}
+input,select,textarea{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:16px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:rgba(255,255,255,.45);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+:root.lt input,:root.lt select,:root.lt textarea{background:rgba(255,255,255,.75)}
+.seg button[aria-pressed=true],.seg button.on,.segrow button.on,.segrow button[aria-pressed=true]{background:#fff;color:#0b0b10;border-color:#fff}
+:root.lt .seg button[aria-pressed=true],:root.lt .seg button.on,:root.lt .segrow button.on{background:#0b0b10;color:#fff}
+
+/* ---------- small pieces ---------- */
+.coin,.pill,.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink)}
+.coin i,.pill i{font-style:normal;display:inline-grid}
+.ico{width:13px;height:13px;fill:currentColor;flex:none;opacity:.9}
+.coin.rp .ico{color:#fff5b0;filter:drop-shadow(0 0 6px rgba(255,240,150,.6))}
+.coin.xp .ico{color:#bfe3ff}
+.pill .ico.fl{color:#ffb38a}
+:root.lt .coin.rp .ico{color:#b98a00;filter:none}:root.lt .coin.xp .ico{color:#2b6fd6}:root.lt .pill .ico.fl{color:#d8582a}
+.wd{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;color:var(--ink3)}
+.wd.done{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--ink)}
+.wd.miss{background:transparent;border-color:rgba(255,255,255,.05);color:var(--ink3)}
+.wd.miss *{color:var(--ink3)!important;opacity:.7}
+.wd.today{position:relative;border-color:transparent;box-shadow:none;color:var(--ink)}
+.wd.today::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--prism);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+:root.lt .wd{background:rgba(255,255,255,.5);border-color:rgba(10,10,30,.06)}:root.lt .wd.done{background:#0b0b10;color:#fff}:root.lt .wd.done *{color:#fff}
+.figbox,.bigfig{background:radial-gradient(120% 90% at 50% 20%,#1c1c24,#08080b)}
+:root.lt .figbox,:root.lt .bigfig{background:radial-gradient(120% 90% at 50% 20%,#2a2a34,#101016)}
+.kicker{color:var(--ink3);letter-spacing:.12em}
+h1.rk,.r3name{background:linear-gradient(100deg,var(--ink) 0 38%,#ffd9e6 44%,#d9f2ff 50%,#fff8d6 54%,var(--ink) 60% 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:prismtext 7s ease-in-out infinite}
+:root.lt h1.rk{background-image:linear-gradient(100deg,#0b0b10 0 38%,#c2306a 44%,#2a7fd6 50%,#b88a00 54%,#0b0b10 60% 100%)}
+@keyframes prismtext{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+.lb.you{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+dialog{background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid transparent;border-radius:26px;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+dialog.cdlg,dialog.r3d{border-radius:0}
+dialog.cdlg::after,dialog.r3d::after{display:none}
+
+/* ---------- wallpaper: black glass room with one prism beam ---------- */
+.wall{background:radial-gradient(120% 70% at 50% -10%,#15151c 0%,#060609 45%,#030305 100%)}
+:root.lt .wall{background:radial-gradient(120% 70% at 50% -10%,#ffffff 0%,#f1f2f6 45%,#e9ebf0 100%)}
+.wall .wc{display:none}
+:root,:root[data-tier="0"],:root[data-tier="1"],:root[data-tier="2"],:root[data-tier="3"]{--wa:rgba(255,255,255,.06);--wb:color-mix(in srgb,var(--rk,#8a9cff) 13%,transparent);--wc:rgba(160,180,255,.05);--wp:rgba(255,255,255,.7);--wq:rgba(210,225,255,.55);--gA:#fff;--gB:#e4e4ea}
+:root.lt,:root.lt[data-tier="0"],:root.lt[data-tier="1"],:root.lt[data-tier="2"],:root.lt[data-tier="3"]{--wa:rgba(170,190,255,.2);--wb:color-mix(in srgb,var(--rk,#8a9cff) 16%,transparent);--wc:rgba(255,190,220,.16);--wp:rgba(80,90,130,.35);--wq:rgba(80,90,130,.25)}
+/* the prism beam: a thin band of split light drifting across the room */
+.wall .wa{inset:-40% -70%;opacity:.17;filter:blur(12px);
+  background:linear-gradient(112deg,transparent 46%,rgba(255,110,150,.9) 47.6%,rgba(255,200,100,.9) 48.3%,rgba(255,245,130,.85) 49%,rgba(120,255,190,.85) 49.7%,rgba(110,200,255,.9) 50.4%,rgba(160,130,255,.9) 51.2%,transparent 52.8%);
+  animation:beam 22s ease-in-out infinite alternate}
+:root.lt .wall .wa{opacity:.16}
+@keyframes beam{0%{transform:translate3d(-14%,-6%,0) rotate(-4deg)}100%{transform:translate3d(14%,8%,0) rotate(5deg)}}
+.wall .wg{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.035) 47%,transparent 60%) 0 0/250% 100%}
+/* elite ranks keep their full aura and beam colour */
+:root[data-tier="4"] .wall .wa,:root[data-tier="5"] .wall .wa{opacity:.3}
+:root[data-tier="6"] .wall .wa,:root[data-tier="7"] .wall .wa{opacity:.4;filter:blur(14px)}
+
+/* ---------- tap light: a small prism ring where you touch ---------- */
+.tfx{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:2147483000;
+  background:conic-gradient(from 0deg,#ff6e96,#ffbe64,#fff582,#78ffbe,#6ec8ff,#a082ff,#ff6ed2,#ff6e96);
+  -webkit-mask:radial-gradient(closest-side,transparent 62%,#000 66%,#000 92%,transparent 100%);mask:radial-gradient(closest-side,transparent 62%,#000 66%,#000 92%,transparent 100%);
+  animation:tfx .55s cubic-bezier(.2,.8,.2,1) forwards;mix-blend-mode:screen}
+:root.lt .tfx{mix-blend-mode:normal;opacity:.7}
+@keyframes tfx{0%{transform:translate3d(var(--x),var(--y),0) scale(.6);opacity:.95}100%{transform:translate3d(var(--x),var(--y),0) scale(7);opacity:0}}
+
+/* ---------- views rise in when you switch tab ---------- */
+.enter>*{animation:rise .5s cubic-bezier(.23,1,.32,1) both}
+.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(5){animation-delay:.16s}.enter>*:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,14px,0) scale(.99)}to{opacity:1;transform:none}}
+
+/* ---------- mix picker ---------- */
+.mixes{display:grid;gap:10px;padding:4px 16px 20px}
+.mix{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:12px;border-radius:20px;background:var(--glass);border:1px solid var(--line);color:inherit;font:inherit;min-height:72px}
+.mix b{display:block;font-size:16px}.mix small{display:block;color:var(--ink2);font-size:13px;line-height:1.35;font-weight:500}
+.mix .mart{width:48px;height:48px;border-radius:14px;background:var(--art);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.mix .mplay{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.mix .mplay svg{width:14px;height:14px;fill:currentColor}
+.mix.on{border-color:transparent;background:rgba(255,255,255,.09);position:relative}
+.mix.on::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:var(--prism);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.mix.on .mplay{background:#fff;color:#0b0b10}
+.mixhd{padding:18px 16px 6px}.mixhd h2{margin:0 0 4px}.mixhd p{margin:0;color:var(--ink2);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){.hero::before,h1.rk,.r3name{animation:none}.enter>*{animation:none}.tfx{display:none}}
 </style>
 </head>
 <body>
@@ -2040,6 +2193,16 @@ var FIG = (function(){
   }
   return { mount:mount, patternFor:patternFor, PAT:PAT, create:create, equipFor:equipFor, HOW:HOW };
 })();
+// small monochrome glyphs (used instead of emoji)
+var ICO={
+  bolt:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.5 13.6h6.3L9.9 22l8.6-11.7h-6.3z"/></svg>',
+  star:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></svg>',
+  flame:'<svg class="ico fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-2.9 7-6.8 0-3.1-1.9-5.4-3.6-7-.4 1.9-1.4 3.1-2.9 3.6.4-3.4-1.2-6.6-3.9-9.8.2 4.1-4.6 6.6-4.6 11.6C4 19 7.6 22 12 22z"/></svg>',
+  shield:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19.5 5v6.2c0 4.8-3.2 8.7-7.5 10.3-4.3-1.6-7.5-5.5-7.5-10.3V5z"/></svg>',
+  lock:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:10px;height:10px;margin-right:3px"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h1.5v11h-13V10zm2.5 0h5V7.5a2.5 2.5 0 0 0-5 0z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z"/></svg>'
+};
 
 // ---------- Ranked system ----------
 var RANKS = [
@@ -2705,7 +2868,7 @@ function rToday(){
   var h='<p class="hello">'+(nm?"Hey "+esc(nm)+", ":"Hey, ")+(done?"mission cleared today. Nice work.":pl.day?"ready to level up?":"recovery day. Rest counts too.")+'</p>';
   if(typeof verseCard==="function") h+=verseCard();
   h+='<div class="hero"><div class="heroB">'+badgeSVG(st.idx,92,{cls:"float"})+'</div><div class="heroT"><div class="kicker">Season '+si.num+' · '+si.daysLeft+' days left</div><h1 class="rk">'+esc(rankLabel(st.idx))+'</h1>'+rpBar(st)+
-    '<div class="pills"><span class="coin rp"><i>⚡</i>'+seasonRP()+' RP</span><span class="coin xp"><i>★</i>Lv '+lv.lvl+'</span><span class="pill">🔥 '+st.streak+'</span><span class="pill">🛡 '+st.shields+'/2</span></div></div></div>'+weekRow(d);
+    '<div class="pills"><span class="coin rp">'+ICO.bolt+seasonRP()+' RP</span><span class="coin xp">'+ICO.star+'Lv '+lv.lvl+'</span><span class="pill" aria-label="Streak">'+ICO.flame+st.streak+'</span><span class="pill" aria-label="Shields">'+ICO.shield+st.shields+'/2</span></div></div></div>'+weekRow(d);
   if(st.placements<RP_RULES.placements) h+='<div class="banner">Placements '+st.placements+'/'+RP_RULES.placements+'. Double RP until you are placed.</div>';
   h+='<div class="card mission">';
   if(pl.day){
@@ -3158,9 +3321,9 @@ var SFX=(function(){
 
 // ---------- background music: original Train9 theme, streamed and looped ----------
 var MUSIC=(function(){
-  var el=null, node=null, g=null, routed=false, on=false, resume=false, VOL=0.34, TRACKS={ reboot:["t9-theme3.m4a","Train9 Reboot"], dream:["t9-theme2.m4a","Train9 Dream"] };
-  // "auto" follows rank: Dream below Diamond, Reboot from Diamond up
-  function cur(){ var t=S.profile.track; if(t&&t!=="auto"&&TRACKS[t]) return t; try{ return rankGroup(LED().idx)>=4?"reboot":"dream"; }catch(e){ return "reboot"; } }
+  var el=null, node=null, g=null, routed=false, on=false, resume=false, VOL=0.34, TRACKS={ afterglow:["t9-mix-afterglow.m4a","Afterglow"], neon:["t9-mix-neon.m4a","Neon Daydream"], rage:["t9-mix-rage.m4a","Prism Rage"], reboot:["t9-theme3.m4a","Train9 Reboot"], dream:["t9-theme2.m4a","Train9 Dream"] };
+  // "auto" follows rank: Afterglow below Diamond, Prism Rage from Diamond up
+  function cur(){ var t=S.profile.track; if(t&&t!=="auto"&&TRACKS[t]) return t; try{ return rankGroup(LED().idx)>=4?"rage":"afterglow"; }catch(e){ return "afterglow"; } }
   function want(){ return S.profile.music!==false; }
   function A(){ try{ return FX.unlock&&FX.unlock(); }catch(e){ return null; } }
   function make(){ if(!el){ el=new Audio(); window.__t9music=el; el.src=TRACKS[cur()][0]; el.loop=true; el.preload="auto"; el.setAttribute("playsinline",""); } return el; }
@@ -3178,7 +3341,7 @@ var MUSIC=(function(){
   document.addEventListener("pointerdown",kick,true);
   try{ if(navigator.audioSession) navigator.audioSession.type="ambient"; }catch(e){}
   function setTrack(id){ if(id!=="auto"&&!TRACKS[id]) return; S.profile.track=id; saveLocal(); var src=TRACKS[cur()][0]; if(el&&el.getAttribute("src")!==src){ var was=on; el.src=src; el.load(); if(was){ on=false; start(); } } }
-  return { start:start, stop:stop, toggle:toggle, duck:duck, prefetch:prefetch, want:want, btn:btn, setTrack:setTrack, track:cur, tracks:TRACKS };
+  return { on:function(){ return on; }, start:start, stop:stop, toggle:toggle, duck:duck, prefetch:prefetch, want:want, btn:btn, setTrack:setTrack, track:cur, tracks:TRACKS };
 })();
 (function(){ var c=FX.celebrate; FX.celebrate=function(o,done){ MUSIC.duck(true); return c(o,function(){ MUSIC.duck(false); if(done) done(); }); }; })();
 
@@ -3615,7 +3778,7 @@ function acctCards(){
   h+='<div class="card"><h3>Look and sound</h3>'+
     '<div class="setrow2"><div><b>Theme</b><span>Light glass or dark liquid glass</span></div><select id="thSel" aria-label="Theme">'+[["auto","Match phone"],["light","Light"],["dark","Dark"]].map(function(o){ return '<option value="'+o[0]+'"'+(th===o[0]?" selected":"")+'>'+o[1]+'</option>'; }).join("")+'</select></div>'+
     '<div class="setrow2"><div><b>Background music</b><span>Original Train9 theme</span></div><button class="sw" role="switch" id="muSw" aria-label="Background music" aria-checked="'+MUSIC.want()+'"></button></div>'+
-    '<div class="setrow2"><div><b>Track</b><span>Original Train9 songs. Auto switches when you reach Diamond</span></div><select id="trSel" aria-label="Music track"><option value="auto"'+(!S.profile.track||S.profile.track==="auto"?" selected":"")+'>Auto (by rank)</option>'+Object.keys(MUSIC.tracks).map(function(k){ return '<option value="'+k+'"'+(S.profile.track===k?" selected":"")+'>'+MUSIC.tracks[k][1].replace("Train9 ","")+'</option>'; }).join("")+'</select></div>'+
+    '<div class="setrow2"><div><b>Lobby mix</b><span>'+esc(mixLabel())+'</span></div><button class="soft" id="mixBtn">Choose mix</button></div>'+
     '<div class="setrow2"><div><b>Live wallpaper</b><span>Moving background and rank aura</span></div><button class="sw" role="switch" id="lwSw" aria-label="Live wallpaper" aria-checked="'+(S.profile.liveWall!==false)+'"></button></div>'+
     '<div class="setrow2"><div><b>Sound effects</b><span>Set checks and rank-ups</span></div><button class="sw" role="switch" id="sfSw" aria-label="Sound effects" aria-checked="'+(S.profile.sound!==false)+'"></button></div>'+'</div>';
   h+='<div class="card"><h3>Notifications</h3>'+
@@ -3634,7 +3797,7 @@ function acctWire(){
   if($("#siBtn")) $("#siBtn").onclick=function(){ try{ sessionStorage.removeItem("t9.off"); }catch(e){} location.reload(); };
   if($("#bugBtn")) $("#bugBtn").onclick=function(){ BUG.open("manual"); };
   if($("#delBtn")) $("#delBtn").onclick=function(){ var v=prompt("This permanently deletes your Train9 account, progress and leaderboard entry. Type DELETE to confirm."); if(v&&v.trim().toUpperCase()==="DELETE") CLOUD.deleteAccount(); };
-  if($("#trSel")) $("#trSel").onchange=function(){ MUSIC.setTrack(this.value); SFX.tap(); toast("Track: "+(this.value==="auto"?"auto by rank":MUSIC.tracks[this.value][1])); };
+  if($("#mixBtn")) $("#mixBtn").onclick=function(){ SFX.tap(); openMixes(); };
   sw("#lwSw",function(v){ S.profile.liveWall=v; saveLocal(); liveWall(); });
   $("#thSel").onchange=function(){ setTheme(this.value); SFX.tap(); };
   sw("#muSw",function(v){ S.profile.music=v; saveLocal(); if(v) MUSIC.start(); else MUSIC.stop(); });
@@ -4424,7 +4587,7 @@ function readImg(file,w,h,q){
 function openProfileEdit(){
   var p=S.profile, pk=peakGroup(), st=LED(), D={ name:p.name||"", bio:p.bio||"", frame:Math.min(p.frame|0,pk), av:myAvatar(), bn:myBanner(), newAv:null, newBn:null };
   var dlg=document.getElementById("pedlg"); if(!dlg){ dlg=document.createElement("dialog"); dlg.id="pedlg"; dlg.className="sheet pedlg"; dlg.setAttribute("aria-label","Edit profile"); document.body.appendChild(dlg); }
-  function frames(){ return RANKS.map(function(r,i){ var lock=i>pk; return '<button class="frpick'+(D.frame===i?" on":"")+'" data-fr="'+i+'"'+(lock?' aria-disabled="true"':'')+' aria-pressed="'+(D.frame===i)+'"><span class="gav fr'+i+' demo"><span></span></span><small>'+(lock?"🔒 "+esc(r.name):esc(r.name))+'</small></button>'; }).join(""); }
+  function frames(){ return RANKS.map(function(r,i){ var lock=i>pk; return '<button class="frpick'+(D.frame===i?" on":"")+'" data-fr="'+i+'"'+(lock?' aria-disabled="true"':'')+' aria-pressed="'+(D.frame===i)+'"><span class="gav fr'+i+' demo"><span></span></span><small>'+(lock?ICO.lock+esc(r.name):esc(r.name))+'</small></button>'; }).join(""); }
   function draw(){
     dlg.innerHTML='<div class="pewrap"><div class="pehd"><button class="glink" data-x="1">Cancel</button><b>Edit profile</b><button class="glink strong" id="peSave">Save</button></div>'+
       '<label class="peban"'+(D.bn?' style="background-image:url(\''+esc(D.bn)+'\')"':'')+'><input type="file" accept="image/*" id="peBn" hidden><span>'+(D.bn?"Change banner":"Add a banner")+'</span></label>'+
@@ -4484,6 +4647,62 @@ setTimeout(checkMonster,6000); setInterval(checkMonster,300000);
 // ---------- live wallpaper switch ----------
 function liveWall(){ var on=!(S.profile&&S.profile.liveWall===false); document.documentElement.setAttribute("data-live",on?"1":"0"); }
 try{ liveWall(); }catch(e){}
+// ===================== v7: Liquid Glass helpers, prism tap light, view entrance, lobby mix picker =====================
+
+// light/dark class so one set of rules covers "Match phone" and the manual setting
+function syncLt(){
+  var r=document.documentElement, t=r.getAttribute("data-theme"), light=t==="light"||(t!=="dark"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches));
+  r.classList.toggle("lt",light);
+}
+try{ syncLt(); new MutationObserver(syncLt).observe(document.documentElement,{ attributes:true, attributeFilter:["data-theme"] }); if(window.matchMedia) matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncLt); }catch(e){}
+
+// prism ring of light where you tap a control
+(function(){
+  if(typeof reduced==="function"&&reduced()) return;
+  var SEL="button,.btn,.lb,.pod,.mix,label.peav,label.peban,[role=tab],.gem.hero3d";
+  document.addEventListener("pointerdown",function(e){
+    if(e.button>0||!e.target.closest||!e.target.closest(SEL)) return;
+    if(S.profile&&S.profile.liveWall===false) return;
+    var f=document.createElement("i"); f.className="tfx"; f.style.setProperty("--x",e.clientX+"px"); f.style.setProperty("--y",e.clientY+"px");
+    document.body.appendChild(f); setTimeout(function(){ f.remove(); },600);
+  },{ passive:true });
+})();
+
+// views rise in when you switch tab (not on every re-render)
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("nav.tabs [data-v], #gear");
+  if(!t) return;
+  setTimeout(function(){ var v=document.getElementById("v-"+(t.id==="gear"?"me":t.dataset.v)); if(!v||v.classList.contains("hide")) return;
+    v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); setTimeout(function(){ v.classList.remove("enter"); },900); },0);
+});
+
+// ---------- lobby mix picker ----------
+var MIXES=[
+  { id:"auto", name:"Auto", sub:"Afterglow until Diamond, then Prism Rage", art:"conic-gradient(from 200deg,#ff6e96,#ffbe64,#fff582,#78ffbe,#6ec8ff,#a082ff,#ff6e96)" },
+  { id:"afterglow", name:"Afterglow", sub:"Nostalgic plucked guitar, dreamy wordless hook, slow-burn 808s. Beat switch halfway.", art:"linear-gradient(135deg,#ff9a6b,#7a3b8f 60%,#1b1030)" },
+  { id:"neon", name:"Neon Daydream", sub:"Bright 2010s summer synth-pop that tape-stops into a melodic trap beat switch.", art:"linear-gradient(135deg,#7af0ff,#ff7ad9 55%,#3b1a6b)" },
+  { id:"rage", name:"Prism Rage", sub:"Slowed dreamy intro, then rage bells, fast hats and a dark switch-up.", art:"linear-gradient(135deg,#ff5a7a,#7b2bff 55%,#0b0618)" },
+  { id:"reboot", name:"Train9 Reboot", sub:"The original Train9 theme.", art:"linear-gradient(135deg,#6ec8ff,#1d2a6b)" },
+  { id:"dream", name:"Train9 Dream", sub:"The original calm theme.", art:"linear-gradient(135deg,#c9b8ff,#2a1d5c)" }
+];
+function mixLabel(){ var t=(S.profile&&S.profile.track)||"auto", m=MIXES.filter(function(x){ return x.id===t; })[0]; if(!m||t==="auto"){ try{ var c=MUSIC.track(); var n=MUSIC.tracks[c][1]; return "Auto · now "+n; }catch(e){ return "Auto"; } } return m.name; }
+function openMixes(){
+  var dlg=document.getElementById("mixdlg");
+  if(!dlg){ dlg=document.createElement("dialog"); dlg.id="mixdlg"; dlg.className="sheet"; dlg.setAttribute("aria-label","Lobby mix"); document.body.appendChild(dlg); dlg.onclick=function(e){ if(e.target===dlg) dlg.close(); }; }
+  function draw(){
+    var cur=(S.profile.track||"auto"), playing=MUSIC.on&&MUSIC.on();
+    dlg.innerHTML='<div class="mixhd"><button class="dclose" data-x="1" style="float:right">Done</button><h2>Lobby mix</h2><p>Original Train9 mixes. Tap one to hear it, it stays as your lobby music.</p></div><div class="mixes">'+
+      MIXES.map(function(m){ var on=cur===m.id; return '<button class="mix'+(on?" on":"")+'" data-mix="'+m.id+'" aria-pressed="'+on+'"><span class="mart" style="--art:'+m.art+'"></span><span><b>'+esc(m.name)+'</b><small>'+esc(m.sub)+'</small></span><span class="mplay">'+(on&&playing?ICO.pause:ICO.play)+'</span></button>'; }).join("")+'</div>';
+    dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
+    dlg.querySelectorAll("[data-mix]").forEach(function(b){ b.onclick=function(){
+      var id=b.dataset.mix, was=(S.profile.track||"auto")===id&&MUSIC.on&&MUSIC.on();
+      if(was){ MUSIC.stop(); S.profile.music=false; saveLocal(); draw(); return; }
+      MUSIC.setTrack(id); S.profile.music=true; saveLocal(); if(!(MUSIC.on&&MUSIC.on())) MUSIC.start(); setTimeout(draw,60);
+    }; });
+  }
+  draw(); if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+  dlg.addEventListener("close",function(){ if(typeof VIEW!=="undefined"&&VIEW==="me") render(); },{ once:true });
+}
 
 // ---------- Cloud: sign-in, sync, real leaderboard, referrals, notifications (Supabase) ----------
 var CLOUD=(function(){
@@ -4755,7 +4974,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.02-1348";
+var APP_VERSION="2026.12.02-1421";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
