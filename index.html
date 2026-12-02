@@ -972,10 +972,197 @@ nav.tabs button[aria-selected=true] svg{filter:drop-shadow(0 0 8px rgba(138,140,
 .tsave b{font:650 14px var(--fb)}
 .tsave span{font-size:13.5px;line-height:1.45;color:var(--ink2)}
 .verse .ar{font:500 20px/1.9 "Geeza Pro","Noto Naskh Arabic","Amiri","Traditional Arabic",serif;color:var(--ink);text-align:right;margin:8px 0 4px;letter-spacing:0}
+/* ===================== v6: gem ranks, reward frames, profiles, rank aura, live wallpaper ===================== */
+
+/* ---------- rank gems ---------- */
+.gem{position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);flex:none;vertical-align:middle;-webkit-tap-highlight-color:transparent;--gc:#ff9a2e}
+.gem.g1{--gc:#9fbfff}.gem.g2{--gc:#ffae5c}.gem.g3{--gc:#b48cff}.gem.g4{--gc:#5ec8ff}.gem.g5{--gc:#ff9d3d}.gem.g6{--gc:#ffe9c2}.gem.g7{--gc:#ff5a7a}
+.gem .gimg{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:opacity .6s ease;-webkit-user-select:none;user-select:none}
+.gem .g3d{position:absolute;inset:-16%;display:block;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.gem .g3d canvas{width:100%;height:100%;display:block}
+.gem.live3d>.g3d{opacity:1}
+.gem.live3d>.gimg{opacity:0}
+.gem.hero3d{cursor:pointer}
+.gem.hero3d .gimg{animation:gemfloat 4.6s ease-in-out infinite}
+.gem.float,.gem.live3d.float{animation:none}
+@keyframes gemfloat{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-7%,0) rotate(2deg)}}
+.gdiv{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);z-index:3;font:800 calc(var(--s) * .12)/1 var(--fb);letter-spacing:.04em;color:#fff;
+  padding:.28em .6em;border-radius:999px;background:rgba(8,8,18,.72);border:1px solid color-mix(in srgb,var(--gc) 70%,transparent);box-shadow:0 0 12px -2px var(--gc);pointer-events:none}
+.rkstrip .gem{--s:26px}
+.lb{grid-template-columns:24px 44px 1fr auto;width:100%;text-align:left;background:none;color:inherit;font:inherit;cursor:pointer;min-height:56px}
+.lb:active{transform:scale(.985)}
+.lb .lbn{min-width:0}.lb .lbn b,.lb .lbn span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod{cursor:pointer}
+.pod .pav{width:auto;height:auto;border:0;background:none;box-shadow:none;border-radius:0}
+.pod.p1 .pav{width:auto;height:auto;box-shadow:none}
+.pod.you .pav{outline:0}
+.pod.you b{color:var(--rk)}
+.rkrow{cursor:default}.rkrow .gem{cursor:pointer}
+
+/* ---------- photo in the centre of the rank, inside a reward frame ---------- */
+.gav{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;z-index:2;overflow:hidden;isolation:isolate;
+  padding:max(2px,calc(var(--s) * .028));box-shadow:0 0 0 1px rgba(0,0,0,.45),0 6px 18px -4px rgba(0,0,0,.7)}
+.gav::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fr,#555);z-index:-1}
+.gav img,.gav>span{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#121220}
+.gav>span{background:radial-gradient(circle at 35% 30%,#3c3c52,#14141f)}
+.gav.demo{position:relative;left:auto;top:auto;transform:none;width:48px;height:48px;padding:3px;flex:none}
+.gem.hasav .gimg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45)) saturate(1.1)}
+.fr0{--fr:linear-gradient(145deg,#ffd29a,#c4621f 55%,#6a2d0c)}
+.fr1{--fr:linear-gradient(145deg,#ffffff,#8b97b4 48%,#e6ecf8 70%,#5c6784)}
+.fr2{--fr:conic-gradient(#fff0c8,#d08a32,#ffd27a,#8a4a1a,#ffe2a6,#b8742a,#fff0c8)}
+.fr3{--fr:conic-gradient(#ffb3f0,#b3d4ff,#b3ffe1,#fff2b3,#ffb3f0)}
+.fr4{--fr:conic-gradient(#5ec8ff,#ffffff,#1d5fd6,#9fe2ff,#2b7bff,#5ec8ff);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 16px -2px #5ec8ff}
+.fr5{--fr:conic-gradient(#fff3c8,#ff8a3d,#a35a12,#ffd27a,#ff6a1f,#fff3c8);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 18px -2px #ff9d3d}
+.fr6{--fr:conic-gradient(#ff3b5c,#ffb03b,#fff23b,#3bff8a,#3bd5ff,#6b5bff,#ff3bd8,#ff3b5c);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 20px -2px #ff7ad9}
+.fr7{--fr:conic-gradient(#fff,#ff3b5c 8%,#ffb03b 20%,#fff 26%,#3bd5ff 40%,#6b5bff 55%,#fff 62%,#ff3bd8 76%,#ff5a3c 90%,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 24px 0 #ff5a7a}
+/* frames from Iridium up are live: the ring rotates around the photo */
+.fr3::before{animation:frspin 9s linear infinite}
+.fr4::before{animation:frspin 4s linear infinite}
+.fr5::before{animation:frspin 3.2s linear infinite}
+.fr6::before{animation:frspin 2.4s linear infinite}
+.fr7::before{animation:frspin 1.7s linear infinite}
+.fr6,.fr7{animation:frglow 1.8s ease-in-out infinite alternate}
+@keyframes frspin{to{transform:rotate(360deg)}}
+@keyframes frglow{from{filter:saturate(1) brightness(1)}to{filter:saturate(1.35) brightness(1.18)}}
+
+/* ---------- 3D rank viewer ---------- */
+dialog.r3d{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0;
+  background:radial-gradient(80% 55% at 50% 36%,color-mix(in srgb,var(--rk) 34%,transparent),transparent 70%),radial-gradient(120% 90% at 50% 100%,#08070f,#000);color:#fff}
+.r3wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(14px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom))}
+.r3wrap .dclose{align-self:flex-end;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.r3stage{position:relative;width:min(88vw,400px);aspect-ratio:1;margin:4px auto 0}
+.r3stage .r3host{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+.r3stage .r3host canvas{width:100%;height:100%;display:block}
+.r3stage .r3fb{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;transition:opacity .6s ease;animation:gemfloat 4.6s ease-in-out infinite}
+.r3stage.on .r3fb{opacity:0}
+.r3stage::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:10%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rk) 55%,transparent),transparent);filter:blur(6px);pointer-events:none}
+.r3name{margin:6px 0 4px;font:800 clamp(30px,9vw,44px)/1.05 var(--fd,var(--fb));letter-spacing:-.02em;background:none;color:#fff;text-shadow:0 0 28px var(--rk)}
+.r3sub{max-width:34ch;margin:0 auto;color:rgba(255,255,255,.78);font-size:15px;text-wrap:pretty}
+.r3hint{margin:10px 0 0;font:600 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.r3rw{display:flex;gap:12px;align-items:center;text-align:left;margin-top:auto;width:min(100%,420px);padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.r3rw b{display:block;font-size:15px}.r3rw span{font-size:13px;color:rgba(255,255,255,.7)}
+.r3d .kicker{color:var(--rk2)}
+
+/* ---------- profile card and editor ---------- */
+.pcard{padding:0!important;overflow:hidden;--rk:var(--rk);position:relative}
+.pban{height:124px;background:linear-gradient(135deg,color-mix(in srgb,var(--rk2) 70%,#000),color-mix(in srgb,var(--rk) 60%,#000) 55%,#0b0a16) center/cover no-repeat;position:relative}
+.pban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,9,20,.88))}
+.pmain{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:0 16px;margin-top:-64px;position:relative;z-index:1}
+.pbadge{flex:none}
+.pinfo{min-width:0;align-self:start;padding-top:70px}
+.pinfo h2{margin:0;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.pbio{margin:3px 0 8px;color:var(--ink2);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.pchip{display:inline-block;font:600 12px var(--fb);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--rk) 22%,transparent);border:1px solid color-mix(in srgb,var(--rk) 50%,transparent);color:var(--ink)}
+.pcard #pEdit{display:block;margin:14px 16px 16px;width:calc(100% - 32px)}
+dialog.pedlg,dialog.pldlg{width:min(96vw,520px);max-height:92vh;overflow:auto}
+.pewrap{padding:0 16px 20px}
+.pehd{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 -16px 8px;padding:6px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.pehd .glink{margin:0;text-decoration:none;color:var(--ink2)}.pehd .glink.strong{justify-self:end;color:var(--v2,#8ab4ff);font-weight:700}
+.peban{display:grid;place-items:center;height:120px;border-radius:16px;margin:0 0 -48px;cursor:pointer;color:#fff;font:600 13px var(--fb);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--rk2) 60%,#000),color-mix(in srgb,var(--rk) 55%,#000)) center/cover no-repeat;border:1px dashed rgba(255,255,255,.25);position:relative}
+.peban span{padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.5);align-self:start;margin-top:10px}
+.peav{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;z-index:1;margin-bottom:8px}
+.pecam{font:600 12.5px var(--fb);color:var(--ink2)}
+.pewrap label{display:block}
+.pewrap>label:not(.peban):not(.peav){font:600 13px var(--fb);color:var(--ink2);margin:14px 0 6px}
+.pewrap input:not([type=file]){width:100%}
+.frgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.frpick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:var(--glass,rgba(255,255,255,.05));border:1px solid var(--line);color:inherit;min-height:44px}
+.frpick small{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.frpick.on{border-color:var(--rk);box-shadow:0 0 0 1px var(--rk) inset,0 0 18px -6px var(--rk)}
+.frpick[aria-disabled=true]{opacity:.45}
+.plwrap{position:relative;text-align:center;padding-bottom:20px}
+.plwrap .pban{height:150px}
+.plwrap .dclose{position:absolute;top:8px;right:8px;z-index:2;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2)}
+.plb{margin:-84px auto 0;position:relative;z-index:1;display:grid;place-items:center}
+.plwrap h2{margin:6px 16px 0}
+.plwrap .pbio{margin:4px 18px 0;font-size:15px}
+.plwrap .rstats{margin:14px 16px 0}
+
+/* ---------- epic rank-up from Diamond up ---------- */
+.cb.live3d{filter:none}
+.cb .g3d.big{position:absolute;width:210%;height:210%;left:-55%;top:-62%;display:block;pointer-events:none}
+.cb .g3d.big canvas{width:100%;height:100%;display:block}
+.cb.live3d>.gem{opacity:0;transition:opacity .4s}
+.efx{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.efx i{position:absolute;left:50%;top:46%;display:block;transform:translate(-50%,-50%);opacity:0}
+.erays{width:190vmax;height:190vmax;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 55%,transparent) 0deg 3deg,transparent 3deg 14deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 8%,rgba(0,0,0,.55) 30%,transparent 70%);mask-image:radial-gradient(closest-side,#000 8%,rgba(0,0,0,.55) 30%,transparent 70%);mix-blend-mode:screen}
+.eflare{width:160vw;height:10px;border-radius:50%;background:radial-gradient(closest-side,#fff,color-mix(in srgb,var(--rc) 80%,transparent) 40%,transparent);filter:blur(1px);mix-blend-mode:screen}
+.ering{width:40vmin;height:40vmin;border-radius:50%;border:3px solid #fff;box-shadow:0 0 30px var(--rc),inset 0 0 30px var(--rc)}
+.eprism{width:120vmax;height:120vmax;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,59,92,.0),rgba(255,59,92,.28),rgba(255,176,59,.28),rgba(59,213,255,.28),rgba(107,91,255,.28),rgba(255,59,216,.28),rgba(255,59,92,0));
+  -webkit-mask-image:radial-gradient(closest-side,transparent 20%,#000 40%,transparent 72%);mask-image:radial-gradient(closest-side,transparent 20%,#000 40%,transparent 72%);mix-blend-mode:screen}
+.cele.epic .erays{animation:erays 1.2s ease-out 2.55s both}
+.cele.epic.boom .erays{animation:erays 1.2s ease-out both,espin 24s linear infinite}
+.cele.epic.boom .eflare{animation:eflare 1.4s cubic-bezier(.12,.8,.2,1) .05s both}
+.cele.epic.boom .ering{animation:ering 1.2s cubic-bezier(.12,.8,.2,1) .05s both}
+.cele.epic.boom .ering.r2{animation:ering 1.5s cubic-bezier(.12,.8,.2,1) .3s both}
+.cele.epic.boom .eprism{animation:erays 1.4s ease-out .2s both,espin 9s linear infinite reverse}
+@keyframes erays{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1}100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
+@keyframes espin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes eflare{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.05)}12%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.2)}}
+@keyframes ering{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}}
+.cele.epic.t4{--rc2:#ffffff}
+.cele.epic.t7 .cname,.cele.epic.t6 .cname{background:linear-gradient(90deg,#ff3b5c,#ffb03b,#fff23b,#3bd5ff,#6b5bff,#ff3bd8,#ff3b5c) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rbshift 3s linear infinite}
+@keyframes rbshift{to{background-position:200% 0}}
+
+/* ---------- live wallpaper, tinted by rank ---------- */
+:root{--wa:rgba(90,180,255,.34);--wb:rgba(138,92,255,.34);--wc:rgba(210,140,255,.2);--wp:rgba(200,220,255,.75);--wq:rgba(160,140,255,.6)}
+.wall .w1{background:radial-gradient(closest-side,var(--wa),transparent 70%);animation:wall1 16s ease-in-out infinite alternate}
+.wall .w2{background:radial-gradient(closest-side,var(--wb),transparent 70%);animation:wall2 19s ease-in-out infinite alternate}
+.wall .w3{background:radial-gradient(closest-side,var(--wc),transparent 70%);animation:wall3 23s ease-in-out infinite alternate}
+.wall .wc{animation:wallc 32s linear infinite}
+.wall .wg{animation:wallg 9s ease-in-out infinite}
+@keyframes wall1{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(30vw,14vh,0) scale(1.2)}100%{transform:translate3d(8vw,34vh,0) scale(1.05)}}
+@keyframes wall2{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-34vw,26vh,0) scale(1.15)}100%{transform:translate3d(-10vw,48vh,0) scale(1.25)}}
+@keyframes wall3{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(36vw,-24vh,0) scale(1.25)}100%{transform:translate3d(-12vw,-40vh,0) scale(1.1)}}
+/* aurora ribbon */
+.wall .wa{inset:-30% -60%;width:auto;height:auto;border-radius:0;opacity:.55;
+  background:linear-gradient(100deg,transparent 30%,var(--wa) 42%,var(--wb) 50%,var(--wc) 58%,transparent 70%);filter:blur(30px);animation:walla 13s ease-in-out infinite alternate}
+@keyframes walla{0%{transform:translate3d(-18%,-8%,0) rotate(-12deg)}100%{transform:translate3d(18%,10%,0) rotate(8deg)}}
+/* drifting light particles: two tiled layers rising at different speeds, seamless loop */
+.wall .wp,.wall .wp2{inset:0 0 auto 0;width:auto;height:calc(100% + 260px);border-radius:0;will-change:transform;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 75%,transparent)}
+.wall .wp{background-image:radial-gradient(1.6px 1.6px at 20px 30px,var(--wp),transparent),radial-gradient(1.2px 1.2px at 110px 150px,var(--wp),transparent),radial-gradient(2px 2px at 190px 80px,var(--wq),transparent),radial-gradient(1.3px 1.3px at 60px 210px,var(--wp),transparent),radial-gradient(1.8px 1.8px at 240px 230px,var(--wq),transparent);
+  background-size:260px 260px;animation:wallp 22s linear infinite;opacity:.9}
+.wall .wp2{background-image:radial-gradient(2.6px 2.6px at 70px 90px,var(--wq),transparent),radial-gradient(2.2px 2.2px at 200px 190px,var(--wp),transparent),radial-gradient(3px 3px at 140px 20px,var(--wp),transparent);
+  background-size:260px 260px;animation:wallp 13s linear infinite,twinkle 3.4s ease-in-out infinite alternate;opacity:.75;filter:blur(.4px)}
+@keyframes wallp{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-260px,0)}}
+@keyframes twinkle{from{opacity:.35}to{opacity:.85}}
+:root[data-theme=light] .wall .wp,:root[data-theme=light] .wall .wp2{opacity:.35}
+/* Reduce Motion: keep it alive but slower and calmer. The Live wallpaper switch turns it off fully. */
+@media (prefers-reduced-motion:reduce){
+  .wall i{animation-duration:60s!important}
+  .wall .wp,.wall .wp2{animation:wallp 80s linear infinite!important}
+  .wall .wg,.wall .wa{animation:none!important}
+}
+:root[data-live="0"] .wall i{animation:none!important}
+:root[data-live="0"] .wall .wp,:root[data-live="0"] .wall .wp2,:root[data-live="0"] .wall .wa{display:none}
+
+/* ---------- rank aura: base tint for every rank, full aura from Diamond up ---------- */
+:root[data-tier="0"]{--wa:rgba(255,154,46,.26);--wb:rgba(138,92,255,.3)}
+:root[data-tier="1"]{--wa:rgba(159,191,255,.3);--wb:rgba(90,110,190,.32)}
+:root[data-tier="2"]{--wa:rgba(255,174,92,.3);--wb:rgba(150,90,255,.3)}
+:root[data-tier="3"]{--wa:rgba(180,140,255,.34);--wb:rgba(90,200,255,.28);--wc:rgba(255,160,230,.2)}
+:root[data-tier="4"]{--wa:rgba(94,200,255,.42);--wb:rgba(29,95,214,.46);--wc:rgba(190,240,255,.24);--wp:rgba(220,245,255,.95);--wq:rgba(120,210,255,.85);--gA:#6fd2ff;--gB:#2563eb}
+:root[data-tier="5"]{--wa:rgba(255,170,60,.42);--wb:rgba(200,80,20,.4);--wc:rgba(255,220,140,.24);--wp:rgba(255,225,160,.95);--wq:rgba(255,140,60,.9);--gA:#ffc65a;--gB:#e0621a}
+:root[data-tier="6"]{--wa:rgba(255,233,194,.34);--wb:rgba(70,100,190,.46);--wc:rgba(255,120,220,.22);--wp:rgba(255,240,210,.95);--wq:rgba(160,200,255,.9);--gA:#f3d9a4;--gB:#6b5bff}
+:root[data-tier="7"]{--wa:rgba(255,70,110,.44);--wb:rgba(90,30,200,.5);--wc:rgba(255,160,60,.26);--wp:rgba(255,220,240,.95);--wq:rgba(120,220,255,.9);--gA:#ff5a7a;--gB:#7b2bff}
+:root[data-tier="4"] .wall,:root[data-tier="5"] .wall,:root[data-tier="6"] .wall,:root[data-tier="7"] .wall{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--rk) 16%,#07060f) 0%,var(--bg) 62%)}
+:root[data-tier="7"] .wall .wa{background:linear-gradient(100deg,transparent 28%,rgba(255,59,92,.5) 38%,rgba(255,176,59,.42) 45%,rgba(59,213,255,.42) 53%,rgba(107,91,255,.5) 60%,transparent 72%);opacity:.6}
+:root[data-tier="6"] .wall .wa{background:linear-gradient(100deg,transparent 28%,rgba(255,233,194,.45) 42%,rgba(255,122,217,.3) 50%,rgba(107,91,255,.42) 58%,transparent 72%)}
+/* cards pick up a faint edge glow in the elite ranks */
+:root[data-tier="4"] .card,:root[data-tier="5"] .card,:root[data-tier="6"] .card,:root[data-tier="7"] .card{border-color:color-mix(in srgb,var(--rk) 26%,rgba(255,255,255,.07))}
+:root[data-tier="6"] .hero,:root[data-tier="7"] .hero{position:relative}
+
+/* light theme keeps the elite aura visible */
+:root[data-theme=light][data-tier="4"] .wall,:root[data-theme=light][data-tier="5"] .wall,:root[data-theme=light][data-tier="6"] .wall,:root[data-theme=light][data-tier="7"] .wall{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--rk) 24%,#fff) 0%,var(--bg) 62%)}
+:root[data-theme=light][data-tier="4"] .wall .w1,:root[data-theme=light][data-tier="5"] .wall .w1,:root[data-theme=light][data-tier="6"] .wall .w1,:root[data-theme=light][data-tier="7"] .wall .w1,
+:root[data-theme=light][data-tier="4"] .wall .w2,:root[data-theme=light][data-tier="5"] .wall .w2,:root[data-theme=light][data-tier="6"] .wall .w2,:root[data-theme=light][data-tier="7"] .wall .w2{opacity:.85}
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="wc"></i><i class="wg"></i></div><div id="loader" aria-hidden="true"><svg class="lcur" preserveAspectRatio="none"><path fill-rule="evenodd"/></svg><div class="lfx"><i class="lb a"></i><i class="lb b"></i><i class="ld" style="--x:6%;--d:0.0s;--s:7.5s"></i><i class="ld" style="--x:14%;--d:2.1s;--s:9.0s"></i><i class="ld" style="--x:23%;--d:4.3s;--s:6.8s"></i><i class="ld" style="--x:31%;--d:1.2s;--s:8.4s"></i><i class="ld" style="--x:40%;--d:3.6s;--s:7.2s"></i><i class="ld" style="--x:49%;--d:0.6s;--s:9.6s"></i><i class="ld" style="--x:58%;--d:2.8s;--s:6.5s"></i><i class="ld" style="--x:66%;--d:5.0s;--s:8.8s"></i><i class="ld" style="--x:75%;--d:1.7s;--s:7.8s"></i><i class="ld" style="--x:84%;--d:3.9s;--s:9.2s"></i><i class="ld" style="--x:92%;--d:0.9s;--s:8.1s"></i><i class="ld" style="--x:19%;--d:6.1s;--s:8.0s"></i><i class="ld" style="--x:53%;--d:6.8s;--s:7.0s"></i><i class="ld" style="--x:88%;--d:5.6s;--s:7.4s"></i></div><div class="lwrap"><div class="l9"><div class="l9in"><canvas class="lglow"></canvas><canvas class="lund"></canvas><div class="lliq"><div class="llv"><i class="lw b"></i><i class="lw f"></i><i class="lbody"></i><i class="lbb" style="--x:78%;--d:0.00s;--s:1.90s;--r:2.4px"></i><i class="lbb" style="--x:86%;--d:0.70s;--s:2.40s;--r:1.6px"></i><i class="lbb" style="--x:74%;--d:1.30s;--s:2.10s;--r:1.9px"></i><i class="lbb" style="--x:82%;--d:0.35s;--s:2.80s;--r:1.3px"></i><i class="lbb" style="--x:30%;--d:1.00s;--s:2.60s;--r:1.7px"></i><i class="lbb" style="--x:55%;--d:0.20s;--s:2.20s;--r:1.5px"></i><i class="lbb" style="--x:90%;--d:1.60s;--s:2.00s;--r:2.0px"></i></div><i class="lsh"></i></div><canvas class="lov"></canvas></div></div></div><div class="ltxt">TRAIN9</div></div>
+<div class="wall" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="wc"></i><i class="wa"></i><i class="wp"></i><i class="wp2"></i><i class="wg"></i></div><div id="loader" aria-hidden="true"><svg class="lcur" preserveAspectRatio="none"><path fill-rule="evenodd"/></svg><div class="lfx"><i class="lb a"></i><i class="lb b"></i><i class="ld" style="--x:6%;--d:0.0s;--s:7.5s"></i><i class="ld" style="--x:14%;--d:2.1s;--s:9.0s"></i><i class="ld" style="--x:23%;--d:4.3s;--s:6.8s"></i><i class="ld" style="--x:31%;--d:1.2s;--s:8.4s"></i><i class="ld" style="--x:40%;--d:3.6s;--s:7.2s"></i><i class="ld" style="--x:49%;--d:0.6s;--s:9.6s"></i><i class="ld" style="--x:58%;--d:2.8s;--s:6.5s"></i><i class="ld" style="--x:66%;--d:5.0s;--s:8.8s"></i><i class="ld" style="--x:75%;--d:1.7s;--s:7.8s"></i><i class="ld" style="--x:84%;--d:3.9s;--s:9.2s"></i><i class="ld" style="--x:92%;--d:0.9s;--s:8.1s"></i><i class="ld" style="--x:19%;--d:6.1s;--s:8.0s"></i><i class="ld" style="--x:53%;--d:6.8s;--s:7.0s"></i><i class="ld" style="--x:88%;--d:5.6s;--s:7.4s"></i></div><div class="lwrap"><div class="l9"><div class="l9in"><canvas class="lglow"></canvas><canvas class="lund"></canvas><div class="lliq"><div class="llv"><i class="lw b"></i><i class="lw f"></i><i class="lbody"></i><i class="lbb" style="--x:78%;--d:0.00s;--s:1.90s;--r:2.4px"></i><i class="lbb" style="--x:86%;--d:0.70s;--s:2.40s;--r:1.6px"></i><i class="lbb" style="--x:74%;--d:1.30s;--s:2.10s;--r:1.9px"></i><i class="lbb" style="--x:82%;--d:0.35s;--s:2.80s;--r:1.3px"></i><i class="lbb" style="--x:30%;--d:1.00s;--s:2.60s;--r:1.7px"></i><i class="lbb" style="--x:55%;--d:0.20s;--s:2.20s;--r:1.5px"></i><i class="lbb" style="--x:90%;--d:1.60s;--s:2.00s;--r:2.0px"></i></div><i class="lsh"></i></div><canvas class="lov"></canvas></div></div></div><div class="ltxt">TRAIN9</div></div>
 <div class="wrap">
   <header class="statusbar">
     <div class="sbrow">
@@ -1856,17 +2043,17 @@ var FIG = (function(){
 
 // ---------- Ranked system ----------
 var RANKS = [
-  { id:"bronze",   name:"Bronze",   c1:"#c98a4b", c2:"#6b3f1d", glow:"#e8a467", entry:0,  shape:"hex" },
-  { id:"silver",   name:"Silver",   c1:"#e6ecf2", c2:"#7d8a97", glow:"#cfd8e3", entry:2,  shape:"chevron" },
-  { id:"gold",     name:"Gold",     c1:"#ffd65a", c2:"#a8700b", glow:"#ffcc33", entry:4,  shape:"crownd" },
-  { id:"platinum", name:"Platinum", c1:"#7ff5df", c2:"#14806f", glow:"#4fe3c9", entry:6,  shape:"star" },
-  { id:"diamond",  name:"Diamond",  c1:"#8fc3ff", c2:"#2152b8", glow:"#5aa2ff", entry:8,  shape:"gem" },
-  { id:"titan",    name:"Titan",    c1:"#ff7ad9", c2:"#8a1468", glow:"#ff4fc8", entry:10, shape:"wing" },
-  { id:"mythic",   name:"Mythic",   c1:"#ffb36b", c2:"#b3220f", glow:"#ff6a3d", entry:12, shape:"flame" },
-  { id:"apex",     name:"Apex",     c1:"#efe3ff", c2:"#6b2bd9", glow:"#b98cff", entry:15, shape:"crown" }
+  { id:"bronze",   name:"Pallasite",   c1:"#ffb347", c2:"#3a2a1c", glow:"#ff9a2e", entry:0,  shape:"hex" },
+  { id:"silver",   name:"Osmium",      c1:"#cfe0ff", c2:"#4a5878", glow:"#9fbfff", entry:2,  shape:"chevron" },
+  { id:"gold",     name:"Orichalcum",  c1:"#ffc27a", c2:"#8a4a1a", glow:"#ffae5c", entry:4,  shape:"crownd" },
+  { id:"platinum", name:"Iridium",     c1:"#e2ccff", c2:"#3e2a8a", glow:"#b48cff", entry:6,  shape:"star" },
+  { id:"diamond",  name:"Diamond",     c1:"#9fe2ff", c2:"#1d5fd6", glow:"#5ec8ff", entry:8,  shape:"gem" },
+  { id:"titan",    name:"Master",      c1:"#ffd27a", c2:"#a35a12", glow:"#ff8a3d", entry:10, shape:"wing" },
+  { id:"mythic",   name:"Grandmaster", c1:"#f3e2c4", c2:"#3a4a66", glow:"#ffe9c2", entry:12, shape:"flame" },
+  { id:"apex",     name:"Monster",     c1:"#ff8ab8", c2:"#2a0f5c", glow:"#ff5a7a", entry:15, shape:"crown" }
 ];
 var TIER_RP = 100, TIERS = ["III","II","I"];
-// Overall index: 0 = Bronze III ... 20 = Mythic I, 21 = Apex (no tiers)
+// Overall index: 0 = Pallasite III ... 20 = Grandmaster I, 21 = Monster (no tiers, top 750 of the season)
 function rankOf(idx){ idx=Math.max(0,Math.min(21,idx)); if(idx>=21) return { r:RANKS[7], tier:"", idx:21 }; return { r:RANKS[Math.floor(idx/3)], tier:TIERS[idx%3], idx:idx }; }
 function rankLabel(idx){ var k=rankOf(idx); return k.r.name+(k.tier?" "+k.tier:""); }
 
@@ -1879,7 +2066,7 @@ var DIFF = [
   { sets:[1,1,0],   rir:"0 to 1 on isolation, 1 to 2 on compounds", fin:true, z2:40, iv:10, hold:"45 s", note:"Extra sets and a rank finisher." },
   { sets:[1,1,0],   rir:"0 to 1 on isolation, 1 to 2 on compounds", fin:true, z2:45, iv:10, hold:"45 s, harder variation", note:"Finisher every session." },
   { sets:[1,1,1],   rir:"0 to 1 on isolation, 1 to 2 on compounds", fin:true, z2:50, iv:12, hold:"45 s, harder variation", note:"Elite volume. Recovery is part of the job." },
-  { sets:[1,1,1],   rir:"0 to 1 on isolation, 1 to 2 on compounds", fin:true, z2:60, iv:12, hold:"45 s, hardest variation", note:"Apex. Defend it." }
+  { sets:[1,1,1],   rir:"0 to 1 on isolation, 1 to 2 on compounds", fin:true, z2:60, iv:12, hold:"45 s, hardest variation", note:"Monster. Top 750 only. Defend it." }
 ];
 function bumpSets(str, add){ var m=/^(\d+) x/.exec(str); if(!m||!add) return str; return Math.max(2, +m[1]+add)+str.slice(m[1].length); }
 var FINISHERS = {
@@ -2014,7 +2201,7 @@ function applyRP(st, delta, d, title, lines, kind){
   var before=st.idx;
   st.rp+=delta;
   while(st.idx<21 && st.rp>=TIER_RP){ st.rp-=TIER_RP; st.idx++; }
-  if(st.idx>=21){ /* Apex: RP keeps counting up as an Apex score */ }
+  if(st.idx>=21){ /* Monster: RP keeps counting up as a Monster score */ }
   while(st.rp<0){
     if(st.idx===0){ st.rp=0; break; }
     if(st.idx%3===0 && st.idx<21 && st.demoGrace!==st.idx){ st.demoGrace=st.idx; st.rp=0; lines=lines.concat([["Demotion protection used. Next drop below 0 demotes you",0]]); break; }
@@ -2186,6 +2373,7 @@ var FX = (function(){
       '</svg><div class="cb old">'+badgeSVG(opts.fromIdx,128,{glow:false})+'</div>'+(up||dn?'<div class="cb new">'+badgeSVG(opts.toIdx,128,{glow:false})+'</div>':'')+'<div class="cname" id="cName">'+esc(rankLabel(opts.fromIdx))+'</div></div>'+
       '<div class="cbanner" id="cBan"><span>'+(up?esc(rankLabel(opts.toIdx))+" rank":dn?"Demoted to "+esc(rankLabel(opts.toIdx)):opts.delta>=0?"Session cleared":"Keep grinding")+'</span></div><div class="ctap">Tap to continue</div>';
     document.body.appendChild(ov);
+    if(up&&!reduce&&typeof RANK3D!=="undefined"&&RANK3D) RANK3D.epic(ov,opts.toIdx,(up?2.9:1)*1000);
     var glc=ov.querySelector(".glc"), ptc=ov.querySelector(".ptc"), c=ptc.getContext("2d"), dpr=Math.min(2,window.devicePixelRatio||1), W, H, gdpr=Math.min(1.25,dpr);
     W=ptc.width=innerWidth*dpr; H=ptc.height=innerHeight*dpr; ptc.style.width=glc.style.width=innerWidth+"px"; ptc.style.height=glc.style.height=innerHeight+"px"; glc.width=innerWidth*gdpr; glc.height=innerHeight*gdpr;
     var draw=reduce?null:shader(glc); if(draw) ov.classList.add("gl");
@@ -2509,7 +2697,7 @@ function quests(d){
 }
 function rpBar(st){
   var apex=st.idx>=21, pct=apex?100:Math.min(100,st.rp);
-  return '<div class="rpbar"><i style="width:'+pct+'%"></i></div><div class="rprow"><span>'+(apex?"Apex score "+st.rp:st.rp+" / 100 RP")+'</span><span>'+(apex?"Top rank":"Next: "+rankLabel(st.idx+1))+'</span></div>';
+  return '<div class="rpbar"><i style="width:'+pct+'%"></i></div><div class="rprow"><span>'+(apex?"Monster score "+st.rp:st.rp+" / 100 RP")+'</span><span>'+(apex?"Top rank":"Next: "+rankLabel(st.idx+1))+'</span></div>';
 }
 function rToday(){
   var d=today(), pl=planUI(d), st=LED(), lv=levelFor(st.xp), t=targets(), tot=dayTotals(d), L=S.train[d], done=!!(L&&L.ex&&Object.keys(L.ex).length), si=seasonInfo();
@@ -2760,7 +2948,7 @@ function rCoach(){
 function rMe(){
   var p=S.profile, t=targets();
   var f=function(id,lab,val,type){ return '<div><label for="'+id+'">'+lab+'</label><input id="'+id+'" type="'+(type||"number")+'" inputmode="decimal" value="'+esc(val)+'"></div>'; };
-  var h=acctCards()+'<div class="card"><h3>Profile</h3><div class="grid2" style="margin-top:8px">'+f("pName","Name",p.name,"text")+
+  var h=profileCard()+acctCards()+'<div class="card"><h3>Profile</h3><div class="grid2" style="margin-top:8px">'+f("pName","Name",p.name,"text")+
     '<div><label for="pSex">Sex</label><select id="pSex"><option value="m"'+(p.sex==="m"?" selected":"")+'>Male</option><option value="f"'+(p.sex==="f"?" selected":"")+'>Female</option></select></div>'+
     f("pAge","Age",p.age)+f("pH","Height cm",p.height)+f("pW","Weight kg",p.weight)+
     '<div><label for="pAct">Activity</label><select id="pAct">'+[[1.4,"Desk job, training 4 days"],[1.55,"On feet some, training 4 to 5 days"],[1.7,"Active job or daily cardio"],[1.85,"Very active"]].map(function(a){ return '<option value="'+a[0]+'"'+(num(p.act)===a[0]?" selected":"")+'>'+a[1]+'</option>'; }).join("")+'</select></div>'+
@@ -2780,7 +2968,7 @@ function rMe(){
   if($("#exp")) $("#exp").onclick=function(){ navigator.clipboard.writeText(JSON.stringify(S)).then(function(){ toast("Copied"); },function(){ toast("Copy was blocked"); }); };
   if($("#wipe")) $("#wipe").onclick=function(){ $("#wipeC").classList.remove("hide"); };
   if($("#updBtn")) $("#updBtn").onclick=function(){ UPD.check(true); };
-  acctWire(); devWire();
+  acctWire(); devWire(); profileWire();
   if($("#aSave")) $("#aSave").onclick=function(){ try{ localStorage.setItem(AIKEY,$("#aKey").value.trim()); }catch(e){} S.profile.model=$("#aModel").value.trim()||"claude-sonnet-5-5"; saveLocal(); aiRefresh(); $("#aStat2").textContent=getKey()?"Key saved.":"Key removed."; };
   if($("#aTest")) $("#aTest").onclick=async function(){ $("#aSave").onclick(); var st=$("#aStat2"); st.textContent="Testing..."; try{ await AI("Reply with the single word OK.",{max:10}); st.textContent="Working."; }catch(e){ st.textContent=aiErr(e); } };
   $("#bak").onclick=function(){ var b=new Blob([JSON.stringify(S)],{type:"application/json"}), a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="train9-backup-"+today()+".json"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); };
@@ -2905,7 +3093,7 @@ function openReview(d,ev,st,before){
   var lvA=levelFor(st.xp), lvB=levelFor(before.xp), xpFrom= lvA.lvl>lvB.lvl?0:lvB.into/lvB.need*100;
   var R=sessionReview(d);
   b.innerHTML='<div class="kicker center">Session review</div>'+
-    '<div class="lvwrap"><div class="lvrow"><span>'+esc(rankLabel(st.idx))+'</span><b class="'+(ev.rp>=0?"pos":"neg")+'">'+(ev.rp>=0?"+":"")+ev.rp+' RP</b></div><div class="rpbar big"><i id="rvRp" style="width:'+fromPct+'%"></i></div><div class="rprow"><span>'+(st.idx>=21?"Apex score "+st.rp:st.rp+" / 100 RP")+'</span><span>Next: '+esc(rankLabel(Math.min(21,st.idx+1)))+'</span></div>'+
+    '<div class="lvwrap"><div class="lvrow"><span>'+esc(rankLabel(st.idx))+'</span><b class="'+(ev.rp>=0?"pos":"neg")+'">'+(ev.rp>=0?"+":"")+ev.rp+' RP</b></div><div class="rpbar big"><i id="rvRp" style="width:'+fromPct+'%"></i></div><div class="rprow"><span>'+(st.idx>=21?"Monster score "+st.rp:st.rp+" / 100 RP")+'</span><span>Next: '+esc(rankLabel(Math.min(21,st.idx+1)))+'</span></div>'+
     '<div class="lvrow" style="margin-top:12px"><span>Level '+lvA.lvl+(lvA.lvl>lvB.lvl?' <b class="up">Level up</b>':'')+'</span><b class="xpc">+'+Math.max(0,st.xp-before.xp)+' XP</b></div><div class="xpbar big"><i id="rvXp" style="width:'+xpFrom+'%"></i></div></div>'+
     '<details class="rvi rplines"><summary>RP breakdown</summary>'+(ev.lines||[]).map(function(l){ return '<div class="rr"><span>'+esc(l[0])+'</span><b class="'+(l[1]>0?"pos":l[1]<0?"neg":"")+'">'+(l[1]>0?"+":"")+(l[1]||"")+'</b></div>'; }).join("")+'</details>'+
     reviewHtml(R)+'<p class="note">Tap any line to see the evidence behind it.</p>'+
@@ -2971,7 +3159,8 @@ var SFX=(function(){
 // ---------- background music: original Train9 theme, streamed and looped ----------
 var MUSIC=(function(){
   var el=null, node=null, g=null, routed=false, on=false, resume=false, VOL=0.34, TRACKS={ reboot:["t9-theme3.m4a","Train9 Reboot"], dream:["t9-theme2.m4a","Train9 Dream"] };
-  function cur(){ return TRACKS[S.profile.track]?S.profile.track:"reboot"; }
+  // "auto" follows rank: Dream below Diamond, Reboot from Diamond up
+  function cur(){ var t=S.profile.track; if(t&&t!=="auto"&&TRACKS[t]) return t; try{ return rankGroup(LED().idx)>=4?"reboot":"dream"; }catch(e){ return "reboot"; } }
   function want(){ return S.profile.music!==false; }
   function A(){ try{ return FX.unlock&&FX.unlock(); }catch(e){ return null; } }
   function make(){ if(!el){ el=new Audio(); window.__t9music=el; el.src=TRACKS[cur()][0]; el.loop=true; el.preload="auto"; el.setAttribute("playsinline",""); } return el; }
@@ -2988,7 +3177,7 @@ var MUSIC=(function(){
   function kick(){ document.removeEventListener("pointerdown",kick,true); if(want()) start(); }
   document.addEventListener("pointerdown",kick,true);
   try{ if(navigator.audioSession) navigator.audioSession.type="ambient"; }catch(e){}
-  function setTrack(id){ if(!TRACKS[id]) return; S.profile.track=id; saveLocal(); if(el){ var was=on; el.src=TRACKS[id][0]; el.load(); if(was){ on=false; start(); } } }
+  function setTrack(id){ if(id!=="auto"&&!TRACKS[id]) return; S.profile.track=id; saveLocal(); var src=TRACKS[cur()][0]; if(el&&el.getAttribute("src")!==src){ var was=on; el.src=src; el.load(); if(was){ on=false; start(); } } }
   return { start:start, stop:stop, toggle:toggle, duck:duck, prefetch:prefetch, want:want, btn:btn, setTrack:setTrack, track:cur, tracks:TRACKS };
 })();
 (function(){ var c=FX.celebrate; FX.celebrate=function(o,done){ MUSIC.duck(true); return c(o,function(){ MUSIC.duck(false); if(done) done(); }); }; })();
@@ -3369,14 +3558,14 @@ function showScan(){
 
 // ===================== ranked: clean hub, real leaderboard, all ranks and rewards =====================
 var REWARDS=[
-  ["Bronze glass tint",true,""],["Silver glass tint",true,""],["Gold glass tint",true,"Gold profile ring"],["Platinum glass tint",true,"Animated badge"],
-  ["Diamond glass tint",true,"Exclusive reward"],["Titan glass tint",true,"Exclusive reward"],["Mythic glass tint",true,"Exclusive reward"],["Apex glass tint",true,"Top-tier season rewards"]
+  ["Ember profile frame",true,""],["Steel profile frame",true,""],["Gold circuit frame",true,""],["Holographic frame",true,""],
+  ["Live ice frame and Diamond aura",true,""],["Live molten-gold frame and Master aura",true,""],["Live rainbow frame and Grandmaster aura",true,""],["Live prism frame, Monster aura, top 750 only",true,""]
 ];
 function boardRows(){
   var s=seasonInfo(), daysIn=Math.max(0,diffDays(s.start,today())), st=LED(), rows=[];
-  rows.push({ name:(S.profile.name||"You"), you:true, idx:st.idx, season:seasonRP(), lvl:levelFor(st.xp).lvl });
+  rows.push({ name:(S.profile.name||"You"), you:true, idx:st.idx, season:seasonRP(), lvl:levelFor(st.xp).lvl, av:S.profile.avatarUrl||S.profile.avatar||"", bio:S.profile.bio||"", banner:S.profile.bannerUrl||S.profile.banner||"", frame:S.profile.frame|0 });
   var real=(typeof CLOUD!=="undefined"&&CLOUD.board())||[];
-  real.forEach(function(r){ rows.push({ name:r.name||"Player", real:true, idx:r.idx, season:r.season_rp, lvl:r.lvl }); });
+  real.forEach(function(r){ rows.push({ name:r.name||"Player", real:true, idx:r.idx, season:r.season_rp, lvl:r.lvl, av:r.avatar_url||"", bio:r.bio||"", banner:r.banner_url||"", frame:r.frame|0 }); });
   rows.sort(function(a,b){ return b.season-a.season; });
   return rows;
 }
@@ -3387,9 +3576,9 @@ function rRanked(){
     '<div class="rstats"><div><b>#'+(me+1)+'</b><span>Season place</span></div><div><b>'+seasonRP()+'</b><span>Season RP</span></div><div><b>'+st.streak+'</b><span>Day streak</span></div></div>'+
     '<button class="soft rlink" id="allRanks">All ranks and rewards</button></div>';
   var top=rows.slice(0,3), list=rows.slice(0,10); if(me>=10) list.push(rows[me]);
-  h+='<h2>Leaderboard</h2><div class="card"><div class="podium">'+[1,0,2].map(function(k){ var x=top[k]; if(!x) return '<div></div>'; return '<div class="pod p'+(k+1)+(x.you?" you":"")+'"><div class="pav">'+(k===0?'<span class="crown" aria-hidden="true">♛</span>':'')+badgeSVG(x.idx,k===0?46:38,{glow:false})+'</div><b>'+esc(x.name)+'</b><span>'+x.season+' RP</span></div>'; }).join("")+'</div>'+
+  h+='<h2>Leaderboard</h2><div class="card"><div class="podium">'+[1,0,2].map(function(k){ var x=top[k]; if(!x) return '<div></div>'; return '<div class="pod p'+(k+1)+(x.you?" you":"")+'" data-pl="'+rows.indexOf(x)+'"><div class="pav">'+(k===0?'<span class="crown" aria-hidden="true">♛</span>':'')+badgeSVG(x.idx,k===0?64:52,{glow:false,avatar:x.av,frame:x.frame})+'</div><b>'+esc(x.name)+'</b><span>'+x.season+' RP</span></div>'; }).join("")+'</div>'+
     list.map(function(r){ return lbRow(r,rows.indexOf(r)); }).join("")+
-    '<p class="note">'+(u?"Real players update as they train. ":"Sign in to compete with real players. ")+'Pace rivals show what steady training earns.</p></div>';
+    '<p class="note">'+(u?"Real players update as they train. Tap anyone to see their profile.":"Sign in to compete with real players.")+'</p></div>';
   h+='<h2>Invite friends</h2><div class="card"><p class="small muted" style="margin-top:0">Friends who join with your code land on your leaderboard.</p>'+(pf&&pf.friend_code?'<div class="refbox"><b>'+esc(pf.friend_code)+'</b><button class="acc" id="shareRef">Share invite</button></div><div id="refList" class="small muted" style="margin-top:8px"></div>':'<p class="small">Sign in to get your invite code.</p>')+'</div>';
   h+='<details class="card"><summary>How RP works</summary><div style="margin-top:8px">'+
     [["Complete a session (80%+ of sets)","+"+RP_RULES.session],["Each new personal record","+"+RP_RULES.pr],["Matched or beat last time, per lift","+"+RP_RULES.improve],["Cardio session","+"+RP_RULES.cardio],["Protein target hit","+"+RP_RULES.protein],["Calories within 10%","+"+RP_RULES.kcal],["Weigh-in","+"+RP_RULES.weigh],["Missed session",String(RP_RULES.missed)],["No food logged for a day",String(RP_RULES.noFood)],["Ranked entry cost per session","0 to -15 by rank"]].map(function(r){ return '<div class="rr"><span>'+esc(r[0])+'</span><b class="'+(String(r[1]).charAt(0)==="-"?"neg":"pos")+'">'+esc(r[1])+'</b></div>'; }).join("")+
@@ -3397,6 +3586,7 @@ function rRanked(){
   h+='<details class="card"><summary>RP history</summary><div style="margin-top:6px">'+feedHtml(st,25)+'</div></details>';
   $("#v-ranked").innerHTML=h;
   $("#allRanks").onclick=function(){ SFX.swoosh(); openRanks(); };
+  document.querySelectorAll("#v-ranked [data-pl]").forEach(function(el){ el.onclick=function(){ var r=rows[+el.dataset.pl]; if(r&&typeof openPlayer==="function") openPlayer(r); }; });
   if($("#shareRef")) $("#shareRef").onclick=function(){ SFX.tap(); CLOUD.share(); };
   CLOUD.fetchBoard(function(b,fresh){ if(fresh&&b&&VIEW==="ranked"&&!document.getElementById("rkdlg").open) rRanked(); });
   if($("#refList")) CLOUD.fetchRefs(function(r){ var el=$("#refList"); if(el) el.textContent=r&&r.length?r.length+" friend"+(r.length>1?"s":"")+" joined: "+r.map(function(x){ return x.name; }).join(", "):"No one has joined with your code yet."; });
@@ -3406,11 +3596,11 @@ function openRanks(){
   b.innerHTML='<div class="rsheet"><h2 style="margin:4px 0 2px">Ranks and rewards</h2><p class="small muted">Each tier is 100 RP. Higher ranks bring harder sessions, a higher entry cost and better rewards.</p>'+
     RANKS.map(function(r,ri){
       var on=ri===cur, lock=ri>cur, startRP=ri*300, rw=REWARDS[ri];
-      var tiers=ri===7?'<span class="'+(st.idx>=21?"on":"")+'">Apex</span>':TIERS.map(function(t,ti){ var idx=ri*3+ti; return '<span class="'+(st.idx>=idx?"on":"")+'">'+r.name+' '+t+' · '+(idx*100)+' RP</span>'; }).join("");
-      return '<div class="rkrow'+(on?" cur":"")+(lock?" lock":"")+'" style="--rk:'+r.glow+'">'+badgeSVG(ri===7?21:ri*3+2,48,{glow:on})+'<div><b>'+r.name+(on?'<span class="you-here">You</span>':'')+'</b>'+
+      var tiers=ri===7?'<span class="'+(st.idx>=21?"on":"")+'">Monster · top 750 of the season</span>':TIERS.map(function(t,ti){ var idx=ri*3+ti; return '<span class="'+(st.idx>=idx?"on":"")+'">'+r.name+' '+t+' · '+(idx*100)+' RP</span>'; }).join("");
+      return '<div class="rkrow'+(on?" cur":"")+(lock?" lock":"")+'" style="--rk:'+r.glow+'">'+badgeSVG(ri===7?21:ri*3+2,56,{glow:on,raw:true})+'<div><b>'+r.name+(on?'<span class="you-here">You</span>':'')+'</b>'+
         '<div class="rkmeta">From '+startRP+' total RP · Entry '+r.entry+' RP a session · '+esc(DIFF[ri].note)+'</div><div class="tiers">'+tiers+'</div>'+
         '<div class="rwd"><i class="live">Live</i>'+rw[0]+'</div>'+(rw[2]?'<div class="rwd"><i>Coming</i>'+rw[2]+'</div>':'')+'</div></div>';
-    }).reverse().join("")+'<p class="note">Your glass tint changes to match your rank. More rewards for the top ranks are on the way.</p></div>';
+    }).reverse().join("")+'<p class="note">Tap any rank to spin it in 3D. Your app tint changes with your rank, and from Diamond up the whole app takes on that rank\'s aura.</p></div>';
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
   $("#rkclose").onclick=function(){ dlg.close?dlg.close():dlg.removeAttribute("open"); };
   dlg.onclick=function(e){ if(e.target===dlg) dlg.close(); };
@@ -3425,7 +3615,8 @@ function acctCards(){
   h+='<div class="card"><h3>Look and sound</h3>'+
     '<div class="setrow2"><div><b>Theme</b><span>Light glass or dark liquid glass</span></div><select id="thSel" aria-label="Theme">'+[["auto","Match phone"],["light","Light"],["dark","Dark"]].map(function(o){ return '<option value="'+o[0]+'"'+(th===o[0]?" selected":"")+'>'+o[1]+'</option>'; }).join("")+'</select></div>'+
     '<div class="setrow2"><div><b>Background music</b><span>Original Train9 theme</span></div><button class="sw" role="switch" id="muSw" aria-label="Background music" aria-checked="'+MUSIC.want()+'"></button></div>'+
-    '<div class="setrow2"><div><b>Track</b><span>Both are original Train9 songs</span></div><select id="trSel" aria-label="Music track">'+Object.keys(MUSIC.tracks).map(function(k){ return '<option value="'+k+'"'+(MUSIC.track()===k?" selected":"")+'>'+MUSIC.tracks[k][1].replace("Train9 ","")+'</option>'; }).join("")+'</select></div>'+
+    '<div class="setrow2"><div><b>Track</b><span>Original Train9 songs. Auto switches when you reach Diamond</span></div><select id="trSel" aria-label="Music track"><option value="auto"'+(!S.profile.track||S.profile.track==="auto"?" selected":"")+'>Auto (by rank)</option>'+Object.keys(MUSIC.tracks).map(function(k){ return '<option value="'+k+'"'+(S.profile.track===k?" selected":"")+'>'+MUSIC.tracks[k][1].replace("Train9 ","")+'</option>'; }).join("")+'</select></div>'+
+    '<div class="setrow2"><div><b>Live wallpaper</b><span>Moving background and rank aura</span></div><button class="sw" role="switch" id="lwSw" aria-label="Live wallpaper" aria-checked="'+(S.profile.liveWall!==false)+'"></button></div>'+
     '<div class="setrow2"><div><b>Sound effects</b><span>Set checks and rank-ups</span></div><button class="sw" role="switch" id="sfSw" aria-label="Sound effects" aria-checked="'+(S.profile.sound!==false)+'"></button></div>'+'</div>';
   h+='<div class="card"><h3>Notifications</h3>'+
     (ps==="granted"&&S.profile.pushOn?'<div class="setrow2"><div><b>Push notifications</b><span>On for this phone</span></div><button class="soft" id="pTest">Send test</button></div>'
@@ -3443,7 +3634,8 @@ function acctWire(){
   if($("#siBtn")) $("#siBtn").onclick=function(){ try{ sessionStorage.removeItem("t9.off"); }catch(e){} location.reload(); };
   if($("#bugBtn")) $("#bugBtn").onclick=function(){ BUG.open("manual"); };
   if($("#delBtn")) $("#delBtn").onclick=function(){ var v=prompt("This permanently deletes your Train9 account, progress and leaderboard entry. Type DELETE to confirm."); if(v&&v.trim().toUpperCase()==="DELETE") CLOUD.deleteAccount(); };
-  if($("#trSel")) $("#trSel").onchange=function(){ MUSIC.setTrack(this.value); SFX.tap(); toast("Track: "+MUSIC.tracks[this.value][1]); };
+  if($("#trSel")) $("#trSel").onchange=function(){ MUSIC.setTrack(this.value); SFX.tap(); toast("Track: "+(this.value==="auto"?"auto by rank":MUSIC.tracks[this.value][1])); };
+  sw("#lwSw",function(v){ S.profile.liveWall=v; saveLocal(); liveWall(); });
   $("#thSel").onchange=function(){ setTheme(this.value); SFX.tap(); };
   sw("#muSw",function(v){ S.profile.music=v; saveLocal(); if(v) MUSIC.start(); else MUSIC.stop(); });
   sw("#sfSw",function(v){ S.profile.sound=v; saveLocal(); });
@@ -4110,6 +4302,188 @@ function v5Wire(d){
   if($("#ssTog")) $("#ssTog").onclick=function(){ S.profile.superset=!ssOn(); mark("profile"); SFX.tap(); toast(ssOn()?"Superset pairs on":"Superset pairs off"); rTrain(); };
   var lg=curLog(d), el=$("#tElapsed2"); if(el&&lg&&lg.t0){ var t3=T3(); clearInterval(t3.et2); var up=function(){ var x=$("#tElapsed2"); if(!x){ clearInterval(T3().et2); return; } x.textContent=fmtClock((Date.now()-lg.t0)/1000); }; up(); t3.et2=setInterval(up,1000); }
 }
+// ===================== v6: 3D gem ranks, Monster top 750, public profiles, live frames, rank aura =====================
+
+// ---------- rank lookup with the Monster cut ----------
+// Monster is held only by the season's top 750. Below the cut the rank shows as Grandmaster I.
+var MONSTER_LOCK=false;
+function rankOf(idx){ idx=Math.max(0,Math.min(21,idx|0)); if(idx>=21&&MONSTER_LOCK) return { r:RANKS[6], tier:"I", idx:20, locked:true }; if(idx>=21) return { r:RANKS[7], tier:"", idx:21 }; return { r:RANKS[Math.floor(idx/3)], tier:TIERS[idx%3], idx:idx }; }
+function rankGroup(idx){ return Math.max(0,RANKS.indexOf(rankOf(idx).r)); }
+var RANK_LORE=[
+  "Meteorite iron studded with olivine crystal. Forged in space, found on Earth.",
+  "The densest metal known. Blue-silver, rare and stubborn.",
+  "The lost gold of Atlantis, reforged with living circuitry.",
+  "Asteroid-grade metal grown into holographic crystal.",
+  "Pure carbon cut into a hexagon of blue light.",
+  "A molten-gold core wrapped in orbiting light.",
+  "The infinite gate. Three loops that never end.",
+  "A prism bound by three rings of light. Top 750 only."
+];
+
+// Rank badge: a rendered gem, with the player's photo framed in the centre when they have one
+function badgeSVG(idx,size,opts){
+  opts=opts||{}; var g=opts.raw?(idx>=21?7:Math.floor(Math.max(0,idx)/3)):rankGroup(idx), k=opts.raw?{ tier:idx>=21?"":TIERS[Math.max(0,idx)%3] }:rankOf(idx), av=opts.avatar||"", fr=Math.max(0,Math.min(7,opts.frame|0)), hero=/float/.test(opts.cls||"");
+  return '<span class="gem g'+g+(hero?" hero3d":"")+(opts.cls?" "+opts.cls:"")+(av?" hasav":"")+'" style="--s:'+size+'px" data-g="'+g+'"><img class="gimg" src="vendor/rg'+g+'.webp" alt="'+esc(rankLabel(idx))+'" draggable="false">'+
+    (av?'<span class="gav fr'+fr+'"><img src="'+esc(av)+'" alt="" referrerpolicy="no-referrer"></span>':'')+(k.tier&&size>=44&&!av?'<i class="gdiv">'+k.tier+'</i>':'')+'</span>';
+}
+function rankTint(idx){
+  var k=rankOf(idx), r=k.r, root=document.documentElement, g=RANKS.indexOf(r);
+  root.style.setProperty("--rk", r.glow); root.style.setProperty("--rk2", r.c1);
+  root.setAttribute("data-rank", r.id); root.setAttribute("data-tier", String(g));
+}
+
+// ---------- live 3D (three.js, loaded only when a rank is on screen) ----------
+var RANK3D=(function(){
+  var loading=null, live=[], OK=null, to=0;
+  function ok(){ if(typeof reduced==="function"&&reduced()) return false; try{ var c=document.createElement("canvas"); return !!(c.getContext("webgl2")||c.getContext("webgl")); }catch(e){ return false; } }
+  function load(){
+    if(window.GEMS) return Promise.resolve(window.GEMS);
+    if(!loading) loading=new Promise(function(res,rej){ var s=document.createElement("script"); s.src="vendor/gems.js"; s.async=true; s.onload=function(){ window.GEMS?res(window.GEMS):rej(new Error("gems")); }; s.onerror=function(){ loading=null; rej(new Error("gems")); }; document.head.appendChild(s); });
+    return loading;
+  }
+  function sweep(){ live=live.filter(function(x){ if(!x.el.isConnected){ try{ x.api.destroy(); }catch(e){} return false; } return true; }); }
+  function mount(el,group,opts){
+    if(OK===null) OK=ok(); if(!OK||!el) return Promise.resolve(null);
+    return load().then(function(G){ if(!el.isConnected) return null; sweep(); var api=G.mount(el,group,opts||{}); if(!api) return null; live.push({ el:el, api:api });
+      setTimeout(function(){ var p=el.closest(".gem"); if(p) p.classList.add("live3d"); else el.classList.add("on"); },120); return api; }).catch(function(){ return null; });
+  }
+  function scan(){
+    sweep();
+    document.querySelectorAll(".gem.hero3d:not(.m3d)").forEach(function(g){ if(!g.isConnected) return; g.classList.add("m3d"); var host=document.createElement("span"); host.className="g3d"; g.insertBefore(host,g.firstChild); var m=g.className.match(/\bg(\d)\b/); mount(host,m?+m[1]:0,{ dpr:2 }); });
+  }
+  new MutationObserver(function(){ clearTimeout(to); to=setTimeout(scan,150); }).observe(document.documentElement,{ childList:true, subtree:true });
+  document.addEventListener("click",function(e){
+    var g=e.target.closest&&e.target.closest(".gem.hero3d, .rkrow .gem");
+    if(g&&!e.target.closest(".cele")&&!e.target.closest("label")){ e.preventDefault(); e.stopPropagation(); viewer(+g.dataset.g||0); }
+  });
+
+  function viewer(g){
+    g=Math.max(0,Math.min(7,g|0)); var r=RANKS[g], have=peakGroup()>=g, dlg=document.getElementById("r3d");
+    if(!dlg){ dlg=document.createElement("dialog"); dlg.id="r3d"; dlg.className="r3d"; dlg.setAttribute("aria-label","Rank viewer"); document.body.appendChild(dlg); dlg.addEventListener("close",function(){ sweepSoon(); }); }
+    dlg.style.setProperty("--rk",r.glow); dlg.style.setProperty("--rk2",r.c1);
+    dlg.innerHTML='<div class="r3wrap t'+g+'"><button class="dclose" data-x="1">Close</button><div class="r3stage"><span class="r3host"></span><img class="gimg r3fb" src="vendor/rg'+g+'.webp" alt=""></div>'+
+      '<div class="kicker">'+(g===7?"Final rank":g>=4?"Elite rank":"Rank")+'</div><h2 class="r3name">'+esc(r.name)+'</h2><p class="r3sub">'+esc(RANK_LORE[g])+'</p><p class="r3hint">Drag to spin · Tap to make it shine</p>'+
+      '<div class="r3rw"><span class="gav fr'+g+' demo"><span></span></span><div><b>'+esc(REWARDS[g][0])+'</b><span>'+(g===7?"Only the top 750 players of the season hold Monster. Fall below the cut and you drop to Grandmaster.":have?"Unlocked. Pick it in Edit profile.":"Reach "+esc(r.name)+" to unlock it.")+'</span></div></div></div>';
+    dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
+    if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+    SFX.swoosh&&SFX.swoosh();
+    mount(dlg.querySelector(".r3host"),g,{ interactive:true, dist:4.5, dpr:2, onShine:function(){ shineSfx(g); } }).then(function(api){ if(api) dlg.querySelector(".r3stage").classList.add("on"); });
+  }
+  function sweepSoon(){ setTimeout(function(){ var h=document.querySelector("#r3d .r3host"); if(h) h.innerHTML=""; live=live.filter(function(x){ if(x.el.closest&&x.el.closest("#r3d")){ try{ x.api.destroy(); }catch(e){} return false; } return true; }); },50); }
+
+  // rank-up: the new rank arrives as a live 3D object with rays and a flare
+  // boomMs: when the rank changes inside the celebration
+  function epic(ov,toIdx,boomMs){
+    var g=rankGroup(toIdx), slot=ov.querySelector(".cb.new"); if(!slot) return;
+    var host=document.createElement("span"); host.className="g3d big"; slot.appendChild(host);
+    mount(host,g,{ dist:g>=5?5.4:4.6, spin:2.4, dpr:2 }).then(function(api){ if(api){ slot.classList.add("live3d"); setTimeout(function(){ api.shine(); },boomMs+600); } });
+    if(g<4) return;
+    ov.classList.add("epic","t"+g);
+    var fx=document.createElement("div"); fx.className="efx"; fx.innerHTML='<i class="erays"></i><i class="eflare"></i><i class="ering"></i><i class="ering r2"></i>'+(g>=6?'<i class="eprism"></i>':''); ov.insertBefore(fx,ov.querySelector(".cring"));
+    setTimeout(function(){ epicSfx(g); },Math.max(0,boomMs-1100));
+  }
+  setTimeout(scan,400);
+  return { mount:mount, viewer:viewer, epic:epic, load:load, scan:scan };
+})();
+
+// ---------- rank sounds (Web Audio, generated) ----------
+function sfxCtx(){ if(S.profile&&S.profile.sound===false) return null; try{ return FX.unlock&&FX.unlock(); }catch(e){ return null; } }
+function bell(a,out,f,t,dur,vol,type){ var o=a.createOscillator(), g=a.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(out); o.start(t); o.stop(t+dur+0.05); }
+function shineSfx(g){ var a=sfxCtx(); if(!a) return; var t=a.currentTime, out=a.createGain(); out.gain.value=0.32; out.connect(a.destination);
+  var base=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5][g]; [1,1.5,2,2.5,3].forEach(function(m,i){ bell(a,out,base*m,t+i*0.035,1.4-i*0.15,0.22/(i+1)); }); }
+function epicSfx(g){
+  var a=sfxCtx(); if(!a) return; var t=a.currentTime+0.02, out=a.createGain(), comp=a.createDynamicsCompressor(); out.gain.value=0.5; out.connect(comp); comp.connect(a.destination);
+  // rising noise swell into the hit
+  var n=a.createBufferSource(), b=a.createBuffer(1,a.sampleRate*1.2,a.sampleRate), d=b.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(i/d.length,2.2);
+  var hp=a.createBiquadFilter(); hp.type="highpass"; hp.frequency.setValueAtTime(600,t); hp.frequency.exponentialRampToValueAtTime(5200,t+1.1); var ng=a.createGain(); ng.gain.value=0.5; n.buffer=b; n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t);
+  var hit=t+1.1;
+  // sub impact
+  var o=a.createOscillator(), og=a.createGain(); o.frequency.setValueAtTime(120,hit); o.frequency.exponentialRampToValueAtTime(30,hit+1.4); og.gain.setValueAtTime(0.0001,hit); og.gain.exponentialRampToValueAtTime(1,hit+0.015); og.gain.exponentialRampToValueAtTime(0.0001,hit+1.8); o.connect(og); og.connect(out); o.start(hit); o.stop(hit+1.9);
+  // bright chord, richer for higher ranks
+  var root=[220,233.08,246.94,261.63,277.18,293.66,311.13,329.63][g], iv=g>=6?[1,1.25,1.5,2,2.5,3,4]:g>=4?[1,1.25,1.5,2,3]:[1,1.5,2];
+  iv.forEach(function(m,k){ bell(a,out,root*m,hit+k*0.045,2.8-k*0.2,0.2/(1+k*0.4),k%2?"triangle":"sine"); bell(a,out,root*m*2.003,hit+0.2+k*0.06,2.2,0.05,"sine"); });
+  if(g>=6) for(var s=0;s<10;s++) bell(a,out,1800+Math.random()*2600,hit+0.3+s*0.11,0.5,0.04,"sine"); // sparkle tail
+}
+
+// ---------- profile: name, bio, photo, banner, frame ----------
+function myAvatar(){ return S.profile.avatarUrl||S.profile.avatar||""; }
+function myBanner(){ return S.profile.bannerUrl||S.profile.banner||""; }
+function peakGroup(){ var st=LED(); return Math.max(rankGroup(st.idx), rankGroup(st.peak||0)); }
+function profileCard(){
+  var st=LED(), p=S.profile, bn=myBanner();
+  return '<div class="card pcard t'+rankGroup(st.idx)+'"><div class="pban"'+(bn?' style="background-image:url(\''+esc(bn)+'\')"':'')+'></div><div class="pmain"><div class="pbadge">'+badgeSVG(st.idx,124,{ cls:"float", avatar:myAvatar(), frame:p.frame|0 })+'</div>'+
+    '<div class="pinfo"><h2>'+esc(p.name||"Player")+'</h2><p class="pbio">'+(p.bio?esc(p.bio):'<span class="muted">Add a short bio</span>')+'</p><span class="pchip">'+esc(rankLabel(st.idx))+' · Lv '+levelFor(st.xp).lvl+'</span></div></div>'+
+    '<button class="soft wide" id="pEdit">Edit profile</button></div>';
+}
+function profileWire(){ var b=document.getElementById("pEdit"); if(b) b.onclick=openProfileEdit; }
+function readImg(file,w,h,q){
+  return new Promise(function(res,rej){ var url=URL.createObjectURL(file), im=new Image();
+    im.onload=function(){ var c=document.createElement("canvas"); c.width=w; c.height=h; var g=c.getContext("2d"), s=Math.max(w/im.width,h/im.height), dw=im.width*s, dh=im.height*s; g.fillStyle="#111"; g.fillRect(0,0,w,h); g.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",q)); };
+    im.onerror=function(){ URL.revokeObjectURL(url); rej(new Error("image")); }; im.src=url; });
+}
+function openProfileEdit(){
+  var p=S.profile, pk=peakGroup(), st=LED(), D={ name:p.name||"", bio:p.bio||"", frame:Math.min(p.frame|0,pk), av:myAvatar(), bn:myBanner(), newAv:null, newBn:null };
+  var dlg=document.getElementById("pedlg"); if(!dlg){ dlg=document.createElement("dialog"); dlg.id="pedlg"; dlg.className="sheet pedlg"; dlg.setAttribute("aria-label","Edit profile"); document.body.appendChild(dlg); }
+  function frames(){ return RANKS.map(function(r,i){ var lock=i>pk; return '<button class="frpick'+(D.frame===i?" on":"")+'" data-fr="'+i+'"'+(lock?' aria-disabled="true"':'')+' aria-pressed="'+(D.frame===i)+'"><span class="gav fr'+i+' demo"><span></span></span><small>'+(lock?"🔒 "+esc(r.name):esc(r.name))+'</small></button>'; }).join(""); }
+  function draw(){
+    dlg.innerHTML='<div class="pewrap"><div class="pehd"><button class="glink" data-x="1">Cancel</button><b>Edit profile</b><button class="glink strong" id="peSave">Save</button></div>'+
+      '<label class="peban"'+(D.bn?' style="background-image:url(\''+esc(D.bn)+'\')"':'')+'><input type="file" accept="image/*" id="peBn" hidden><span>'+(D.bn?"Change banner":"Add a banner")+'</span></label>'+
+      '<label class="peav"><input type="file" accept="image/*" id="peAv" hidden>'+badgeSVG(st.idx,112,{ avatar:D.av, frame:D.frame })+'<span class="pecam">'+(D.av?"Change photo":"Add photo")+'</span></label>'+
+      '<label for="peName">Username</label><input id="peName" maxlength="24" autocomplete="nickname" value="'+esc(D.name)+'">'+
+      '<label for="peBio">Bio <span class="muted" id="peCnt">'+D.bio.length+'/50</span></label><input id="peBio" maxlength="50" placeholder="Shown on the leaderboard" value="'+esc(D.bio)+'">'+
+      '<label>Frame</label><div class="frgrid">'+frames()+'</div><p class="note">Higher ranks unlock live frames. Grandmaster and Monster frames move. Your name, bio, photo and banner are public on the leaderboard.</p></div>';
+    dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
+    $("#peName").oninput=function(){ D.name=this.value; };
+    $("#peBio").oninput=function(){ D.bio=this.value.slice(0,50); $("#peCnt").textContent=D.bio.length+"/50"; };
+    $("#peAv").onchange=function(){ var f=this.files&&this.files[0]; if(!f) return; readImg(f,320,320,0.86).then(function(u){ D.av=D.newAv=u; keep(); draw(); }).catch(function(){ toast("That photo could not be read"); }); };
+    $("#peBn").onchange=function(){ var f=this.files&&this.files[0]; if(!f) return; readImg(f,1200,420,0.8).then(function(u){ D.bn=D.newBn=u; keep(); draw(); }).catch(function(){ toast("That image could not be read"); }); };
+    dlg.querySelectorAll("[data-fr]").forEach(function(b){ b.onclick=function(){ if(b.getAttribute("aria-disabled")==="true"){ toast("Reach "+RANKS[+b.dataset.fr].name+" to unlock this frame"); return; } D.frame=+b.dataset.fr; keep(); draw(); SFX.tap&&SFX.tap(); }; });
+    $("#peSave").onclick=save;
+  }
+  function keep(){ var n=$("#peName"), b=$("#peBio"); if(n) D.name=n.value; if(b) D.bio=b.value.slice(0,50); }
+  function save(){
+    keep(); var nm=D.name.trim().replace(/\s+/g," ").slice(0,24);
+    if(nm.length<2){ toast("Username needs at least 2 characters"); return; }
+    p.name=nm; p.bio=D.bio.trim().slice(0,50); p.frame=D.frame;
+    if(D.newAv){ p.avatar=D.newAv; p.avatarUrl=""; } if(D.newBn){ p.banner=D.newBn; p.bannerUrl=""; }
+    mark("profile"); dlg.close(); render(); toast("Profile saved");
+    if(typeof CLOUD==="undefined"||!CLOUD.user()) return;
+    CLOUD.setName(nm);
+    // once a photo is stored online, drop the local copy so syncing stays light
+    var jobs=[]; if(D.newAv) jobs.push(CLOUD.uploadImg(D.newAv,"a").then(function(u){ S.profile.avatarUrl=u; S.profile.avatar=""; }));
+    if(D.newBn) jobs.push(CLOUD.uploadImg(D.newBn,"b").then(function(u){ S.profile.bannerUrl=u; S.profile.banner=""; }));
+    Promise.all(jobs).then(function(){ mark("profile"); CLOUD.push(); },function(){ mark("profile"); CLOUD.push(); toast("Saved on this phone. Your photo goes public once online photo storage is switched on."); });
+  }
+  draw(); if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+}
+
+// ---------- leaderboard rows and player cards ----------
+function lbRow(r,i){
+  return '<button class="lb'+(r.you?" you":"")+'" data-pl="'+i+'"><span class="lbp">'+(i+1)+'</span>'+badgeSVG(r.idx,44,{ glow:false, avatar:r.av, frame:r.frame })+
+    '<span class="lbn"><b>'+esc(r.name)+'</b><span class="small muted">'+(r.bio?esc(r.bio):(r.you?"You":"Player")+' · Lv '+r.lvl)+'</span></span><span class="lbs">'+r.season+'</span></button>';
+}
+function openPlayer(r){
+  var g=rankGroup(r.idx), rk=RANKS[g], dlg=document.getElementById("pldlg");
+  if(!dlg){ dlg=document.createElement("dialog"); dlg.id="pldlg"; dlg.className="sheet pldlg"; dlg.setAttribute("aria-label","Player profile"); document.body.appendChild(dlg); dlg.onclick=function(e){ if(e.target===dlg) dlg.close(); }; }
+  dlg.style.setProperty("--rk",rk.glow); dlg.style.setProperty("--rk2",rk.c1);
+  dlg.innerHTML='<div class="plwrap t'+g+'"><div class="pban"'+(r.banner?' style="background-image:url(\''+esc(r.banner)+'\')"':'')+'></div><button class="dclose" data-x="1">Close</button>'+
+    '<div class="plb">'+badgeSVG(r.idx,150,{ cls:"float", avatar:r.av, frame:r.frame })+'</div><h2>'+esc(r.name)+(r.you?' <span class="you-here">You</span>':'')+'</h2>'+(r.bio?'<p class="pbio">'+esc(r.bio)+'</p>':'')+
+    '<div class="rstats"><div><b>'+esc(rankLabel(r.idx))+'</b><span>Rank</span></div><div><b>'+r.season+'</b><span>Season RP</span></div><div><b>'+r.lvl+'</b><span>Level</span></div></div></div>';
+  dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
+  if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+}
+
+// ---------- Monster cut check ----------
+function checkMonster(){
+  if(typeof CLOUD==="undefined"||!CLOUD.user||!CLOUD.user()||typeof LED!=="function") return;
+  if(LED().idx<21){ if(MONSTER_LOCK){ MONSTER_LOCK=false; render(); } return; }
+  CLOUD.monsterCut(function(cut){ var lk=cut>0&&seasonRP()<cut; if(lk!==MONSTER_LOCK){ MONSTER_LOCK=lk; render(); } });
+}
+setTimeout(checkMonster,6000); setInterval(checkMonster,300000);
+
+// ---------- live wallpaper switch ----------
+function liveWall(){ var on=!(S.profile&&S.profile.liveWall===false); document.documentElement.setAttribute("data-live",on?"1":"0"); }
+try{ liveWall(); }catch(e){}
 
 // ---------- Cloud: sign-in, sync, real leaderboard, referrals, notifications (Supabase) ----------
 var CLOUD=(function(){
@@ -4245,13 +4619,27 @@ var CLOUD=(function(){
     for(var i=0;i<14;i++){ var d=addDays(d0,i), pl=planFor(d); if(pl.day){ var L=S.train[d]; out[d]={ t:pl.day.title, done:!!(L&&L.ex&&Object.keys(L.ex).length), pen:pl.day.cardioDay?8:Math.abs(RP_RULES.missed) }; } }
     return out;
   }
+  var pubOK=null;
+  // profile photo and banner: stored in the public avatars bucket under the user's own folder
+  function uploadImg(dataUrl,kind){
+    if(!user||!sb) return Promise.reject(new Error("sign in"));
+    var bin=atob(dataUrl.split(",")[1]), arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    var path=user.id+"/"+kind+"-"+Date.now()+".jpg";
+    return sb.storage.from("avatars").upload(path,new Blob([arr],{type:"image/jpeg"}),{ contentType:"image/jpeg", upsert:false, cacheControl:"31536000" }).then(function(r){
+      if(r.error) throw r.error; return sb.storage.from("avatars").getPublicUrl(path).data.publicUrl; });
+  }
+  function monsterCut(cb){ if(!sb){ cb(0); return; } sb.rpc("monster_cut",{ p_season:seasonInfo().num }).then(function(r){ cb(r&&!r.error?(r.data|0):0); },function(){ cb(0); }); }
+  function setName(n){ if(user&&sb) sb.from("profiles").update({ display_name:n.slice(0,24) }).eq("id",user.id).then(function(){}); }
   function push(){
     if(!user||!sb) return Promise.resolve();
     if(!S._ts) S._ts=Date.now();
     var jobs=[ sb.from("user_state").upsert({ user_id:user.id, data:S, ts:S._ts, updated_at:new Date().toISOString() }) ];
     try{
       var st=LED(), si=seasonInfo(), row={ user_id:user.id, name:(S.profile.name||(prof&&prof.display_name)||"Player").slice(0,24), idx:st.idx, rp:st.rp, lvl:levelFor(st.xp).lvl, season:si.num, season_rp:seasonRP() };
-      var k=JSON.stringify(row); if(k!==lastStats){ lastStats=k; row.updated_at=new Date().toISOString(); jobs.push(sb.from("ranked_stats").upsert(row)); board=null; }
+      if(pubOK!==false){ row.bio=(S.profile.bio||"").slice(0,50)||null; row.avatar_url=S.profile.avatarUrl||null; row.banner_url=S.profile.bannerUrl||null; row.frame=Math.max(0,Math.min(7,S.profile.frame|0)); }
+      var k=JSON.stringify(row); if(k!==lastStats){ lastStats=k; row.updated_at=new Date().toISOString();
+        // profile columns may not exist yet on older databases: fall back to the basic row
+        jobs.push(sb.from("ranked_stats").upsert(row).then(function(r){ if(r&&r.error&&pubOK!==false&&/column|schema/i.test(r.error.message||"")){ pubOK=false; ["bio","avatar_url","banner_url","frame"].forEach(function(f){ delete row[f]; }); return sb.from("ranked_stats").upsert(row); } if(r&&!r.error&&row.bio!==undefined) pubOK=true; return r; })); board=null; }
       var pj=planJson(), pk=JSON.stringify(pj)+tz(); if(pk!==lastPlan){ lastPlan=pk; jobs.push(sb.from("profiles").update({ plan:pj, tz:tz(), updated_at:new Date().toISOString() }).eq("id",user.id)); }
     }catch(e){}
     return Promise.all(jobs).catch(function(){});
@@ -4266,7 +4654,9 @@ var CLOUD=(function(){
   function fetchBoard(cb){
     if(!user||!sb){ cb&&cb(null); return; }
     if(board&&Date.now()-boardAt<30000){ cb&&cb(board,false); return; }
-    sb.from("ranked_stats").select("user_id,name,idx,lvl,season,season_rp,updated_at").eq("season",seasonInfo().num).order("season_rp",{ascending:false}).limit(50).then(function(r){ board=(r.data||[]).filter(function(x){ return x.user_id!==user.id; }); boardAt=Date.now(); cb&&cb(board,true); }).catch(function(){ cb&&cb(null); });
+    var cols="user_id,name,idx,lvl,season,season_rp,updated_at"+(pubOK!==false?",bio,avatar_url,banner_url,frame":"");
+    sb.from("ranked_stats").select(cols).eq("season",seasonInfo().num).order("season_rp",{ascending:false}).limit(100).then(function(r){
+      if(r&&r.error&&pubOK!==false){ pubOK=false; boardAt=0; board=null; fetchBoard(cb); return; } board=(r.data||[]).filter(function(x){ return x.user_id!==user.id; }); boardAt=Date.now(); cb&&cb(board,true); }).catch(function(){ cb&&cb(null); });
   }
   function fetchRefs(cb){ if(!user||!sb){ cb&&cb([]); return; } sb.rpc("my_referrals").then(function(r){ refs=r.data||[]; cb&&cb(refs); }).catch(function(){ cb&&cb([]); }); }
   function inviteLink(){ return APP+(prof&&prof.friend_code?"?ref="+prof.friend_code:""); }
@@ -4360,12 +4750,12 @@ var CLOUD=(function(){
   if(sb) sb.auth.onAuthStateChange(function(ev){ if(ev==="SIGNED_OUT"){ user=null; }
     if(ev==="PASSWORD_RECOVERY") setTimeout(function(){ var p=prompt("Choose a new Train9 password (6+ characters)"); if(p&&p.length>=6) sb.auth.updateUser({ password:p }).then(function(r){ toast(r.error?"Could not save password":"Password updated"); }); },400); });
 
-  return { queue:queue, push:push, fetchBoard:fetchBoard, fetchRefs:fetchRefs, share:share, inviteLink:inviteLink, enablePush:enablePush, testPush:testPush, pushState:pushState, setPref:setPref, signOut:signOut, setPassword:setPassword, deleteAccount:deleteAccount, report:report, reports:reports, setReport:setReport, claimOwner:claimOwner, isOwner:function(){ return !!(prof&&prof.is_dev); }, ai:ai, aiOn:function(){ return aiState===true; }, aiKnown:function(){ return aiState!==null; },
+  return { uploadImg:uploadImg, monsterCut:monsterCut, setName:setName, pubReady:function(){ return pubOK; }, queue:queue, push:push, fetchBoard:fetchBoard, fetchRefs:fetchRefs, share:share, inviteLink:inviteLink, enablePush:enablePush, testPush:testPush, pushState:pushState, setPref:setPref, signOut:signOut, setPassword:setPassword, deleteAccount:deleteAccount, report:report, reports:reports, setReport:setReport, claimOwner:claimOwner, isOwner:function(){ return !!(prof&&prof.is_dev); }, ai:ai, aiOn:function(){ return aiState===true; }, aiKnown:function(){ return aiState!==null; },
     user:function(){ return user; }, prof:function(){ return prof; }, board:function(){ return board; }, refs:function(){ return refs; } };
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.01-1812";
+var APP_VERSION="2026.12.02-1348";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
