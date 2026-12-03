@@ -1,4 +1,4 @@
-var V="2026.12.03-1711", C="train9-"+V;
+var V="2026.12.03-1722", C="train9-"+V;
 var CORE=["./","index.html","manifest.json","t9x-icon-192.png","t9x-icon-512.png","t9x-icon-180.png","vendor/supabase.js","vendor/rg0.webp","vendor/rg1.webp","vendor/rg2.webp","vendor/rg3.webp","vendor/rg4.webp","vendor/rg5.webp","vendor/rg6.webp","vendor/rg7.webp"];
 self.addEventListener("install",function(e){ self.skipWaiting(); e.waitUntil(caches.open(C).then(function(c){ return Promise.all(CORE.map(function(u){ return fetch(u,{cache:"no-store"}).then(function(r){ if(r.ok) return c.put(u,r); }).catch(function(){}); })); })); });
 self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k!==C; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });

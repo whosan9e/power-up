@@ -1208,7 +1208,7 @@ dialog.pedlg,dialog.pldlg{width:min(96vw,520px);max-height:92vh;overflow:auto}
 .verse{background:var(--surf)}
 .verse .ar{color:var(--ink)}
 .banner{background:var(--glass);border:1px solid var(--line);color:var(--ink2)}
-.statusbar{position:relative;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid transparent;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -30px rgba(0,0,0,.9)}
+.statusbar{position:sticky;top:calc(4px + env(safe-area-inset-top));z-index:30;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid transparent;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -30px rgba(0,0,0,.9)}
 .rkstrip{background:var(--glass);border:1px solid var(--line)}
 .rkstrip .rkb i{background:var(--prism)}
 .rpbar{background:rgba(255,255,255,.07)}
@@ -1385,6 +1385,17 @@ h1.rk,.r3name{background-image:linear-gradient(100deg,var(--ink) 0 40%,#bff4ff 4
 .mixes.inl .mix .mart{width:40px;height:40px;border-radius:12px}
 .mix .mplay{background:linear-gradient(180deg,rgba(110,220,255,.2),rgba(20,120,200,.1));border:1px solid rgba(140,225,255,.3)}
 .mix.on .mplay{background:linear-gradient(180deg,#6ee6ff,#139fe0);color:#fff;border-color:rgba(170,240,255,.8)}
+
+/* ===================== v7.2: header pinned to the top of the screen, condenses as you scroll ===================== */
+.statusbar{transition:padding .25s cubic-bezier(.23,1,.32,1),background-color .25s,box-shadow .25s,border-radius .25s}
+.statusbar .sbrow,.statusbar .rkstrip{transition:margin .25s cubic-bezier(.23,1,.32,1),transform .25s cubic-bezier(.23,1,.32,1)}
+:root.scrolled .statusbar{padding-top:5px;padding-bottom:5px;background:color-mix(in srgb,var(--bg) 93%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 36px -18px rgba(0,0,0,.95),0 0 0 1px rgba(95,224,255,.10)}
+:root.scrolled .statusbar .rkstrip{margin-top:4px}
+:root.lt.scrolled .statusbar{background:color-mix(in srgb,#fff 94%,transparent);box-shadow:inset 0 1px 0 #fff,0 14px 30px -18px rgba(10,20,60,.35)}
+/* soft band behind the phone's own status bar so content fades out under the clock */
+.topfade{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 10px);z-index:29;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 55%,color-mix(in srgb,var(--bg) 0%,transparent));opacity:0;transition:opacity .25s}
+:root.scrolled .topfade{opacity:1}
 </style>
 </head>
 <body>
@@ -4804,6 +4815,15 @@ function lbRow(r,i){
     '<span class="lbn"><b>'+esc(r.name)+'</b><span class="small muted">'+esc(r.you?rankLabel(r.idx):RANKS[g].name)+(r.bio?' · '+esc(r.bio):' · Lv '+r.lvl)+'</span></span><span class="lbs">'+r.season+'</span></button>';
 }
 
+// ---------- header stays pinned at the top; it condenses once you scroll ----------
+(function(){
+  try{ var f=document.createElement("div"); f.className="topfade"; f.setAttribute("aria-hidden","true"); document.body.appendChild(f); }catch(e){}
+  var on=false, tick=false;
+  function upd(){ tick=false; var s=(window.scrollY||document.documentElement.scrollTop)>8; if(s!==on){ on=s; document.documentElement.classList.toggle("scrolled",s); } }
+  window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{ passive:true });
+  upd();
+})();
+
 // ---------- Cloud: sign-in, sync, real leaderboard, referrals, notifications (Supabase) ----------
 var CLOUD=(function(){
   var URL_="https://thfdaulkuqiuqaeuylvs.supabase.co", KEY="sb_publishable_G6JN00aEj7kQ-RGlS-SOFg_eJU_GZF_";
@@ -5074,7 +5094,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.03-1711";
+var APP_VERSION="2026.12.03-1722";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
