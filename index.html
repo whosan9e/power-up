@@ -5094,7 +5094,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.03-1722";
+var APP_VERSION="2026.12.29-1755";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
@@ -5122,6 +5122,247 @@ var UPD=(function(){
   return { check:check };
 })();
 
+</script>
+<!--v8--><style>/* v8: choose your workout, week and body part; discipline system */
+.mission .chg{margin-left:auto}
+.mission .exh{gap:8px}
+.chgrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chgrow button{flex:1;min-height:44px}
+.pkdlg{width:min(96vw,540px);max-height:92vh;overflow:auto;padding:0}
+.pkw{padding:6px 16px 22px}
+.pkw h2{margin:6px 0 2px}.pkw h4{margin:18px 0 8px;font-size:13px;color:var(--ink2);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pkgrid.b3{grid-template-columns:repeat(3,1fr)}
+.pk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:16px;min-height:56px;color:inherit;font:inherit}
+.pk b{font-size:15px}.pk small{font-size:12px;color:var(--ink2)}
+.pk.on{background:linear-gradient(180deg,#6ee6ff,#139fe0)!important;color:#fff;border-color:rgba(170,240,255,.8)!important}
+.pk.on small{color:rgba(255,255,255,.85)}
+.pk[aria-disabled=true]{opacity:.45}
+.disc{position:relative}
+.disc .dq{font-size:15px;line-height:1.4;margin:2px 0 10px}
+.disc .why{color:var(--ink2);font-size:14px;margin:-4px 0 10px}.disc .dref{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.dstats div{padding:10px;border-radius:14px;background:var(--glass);border:1px solid var(--line);text-align:center}
+.dstats b{display:block;font-size:20px}.dstats span{font-size:11.5px;color:var(--ink2)}
+.nmt{padding:10px 12px;border-radius:14px;margin:0 0 10px;background:rgba(255,154,154,.08);border:1px solid rgba(255,154,154,.3);font-size:14px}
+.ddlg{width:min(94vw,460px);padding:0}
+.ddlg .pkw label{display:block;font:600 13px var(--fb);color:var(--ink2);margin:14px 0 6px}
+.ddlg .pkw input{width:100%}
+
+.figbox{position:relative}
+.figbox::after{content:"3D";position:absolute;right:5px;bottom:5px;font:800 9.5px/1 var(--fb);letter-spacing:.04em;padding:3px 5px;border-radius:7px;color:#04222e;background:#7de8ff;pointer-events:none}
+#figdlg{width:min(96vw,560px);max-height:94dvh}
+.m3{position:relative;height:min(50dvh,430px);border-radius:20px;overflow:hidden;background:radial-gradient(90% 70% at 50% 30%,#1b2a38,#070a10 78%);margin-bottom:10px}
+.m3s{position:absolute;inset:0;cursor:grab}.m3s:active{cursor:grabbing}
+.m3ph{position:absolute;left:12px;top:12px;right:76px;display:flex;align-items:center;gap:8px;color:#fff;font:700 15px/1.25 var(--fb);text-shadow:0 1px 6px #000;pointer-events:none}
+.m3ph i{flex:none;width:10px;height:10px;border-radius:50%;background:#7de8ff}
+.m3ph[data-p=con] i{background:#ff7a45}.m3ph[data-p=hold] i,.m3ph[data-p=iso] i{background:#ffd75e}.m3ph[data-p=ecc] i{background:#7de8ff}.m3ph[data-p=rest] i{background:#8a97a5}
+.m3rep{position:absolute;right:14px;top:12px;color:#cfe9f5;font:700 13px var(--fb);pointer-events:none}
+.m3hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:rgba(220,240,250,.62);font-size:12px;pointer-events:none}
+.m3bar{display:flex;gap:6px;margin-bottom:12px}.m3bar button{flex:1;min-height:44px;padding:0 4px;font-size:13.5px}
+.m3bar button.on{background:linear-gradient(180deg,#6ee6ff,#139fe0)!important;color:#fff}
+.m3mus{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.m3mus span{font:700 12.5px var(--fb);padding:5px 10px;border-radius:99px;color:#ffb694;background:rgba(255,122,69,.13);border:1px solid rgba(255,122,69,.4)}
+:root.lt .m3mus span{color:#a63a0c}
+
+#figdlg #figclose{float:none;position:sticky;top:10px;display:block;margin:10px 20px -50px auto;z-index:6;min-height:40px;background:rgba(8,14,20,.72);color:#fff}
+#figdlg .m3rep{right:auto;left:30px;top:34px}#figdlg .m3ph{right:96px}
+.pk{border-radius:16px!important}
+nav.tabs{background:color-mix(in srgb,var(--bg) 90%,transparent)!important}
+:root.lt nav.tabs{background:rgba(255,255,255,.92)!important}
+.howsteps li::before{color:#04222e!important}
+</style><script>// ===================== v8: choose your own workout, week and body part + discipline system =====================
+(function(){
+var BODY=[
+  ["chest","Chest",["Barbell bench press","Incline dumbbell press","Low to high cable fly","Pec deck"],["Slow push-up, hard variation","Deficit push-up","Diamond push-up","Isometric press into a doorframe"]],
+  ["back","Back",["Weighted pull-up or lat pulldown","Barbell row","Seated cable row","Face pull"],["Inverted row, controlled","Isometric towel row","Prone Y, T and W raises","Dead hang"]],
+  ["shoulders","Shoulders",["Standing overhead press","Lateral raise","Rear delt fly","Face pull"],["Pike push-up","Scapular push-up","Prone Y, T and W raises","Isometric external rotation against a wall"]],
+  ["arms","Arms",["Close-grip bench press","EZ-bar curl","Overhead cable triceps extension","Preacher curl"],["Diamond push-up","Slow underhand curl on a bar or table","Bodyweight triceps extension","Towel wring"]],
+  ["legs","Legs",["Back squat","Romanian deadlift","Leg press","Lying leg curl"],["Slow single-leg squat on a slope","Towel slider hamstring curl","Single-leg wall sit","Single-leg heel raise, knee straight"]],
+  ["glutes","Glutes",["Barbell hip thrust","Romanian deadlift","Bulgarian split squat","Cable kickback"],["Hip thrust, single leg","Reverse lunge","Towel slider hamstring curl","Copenhagen adduction"]],
+  ["core","Core",["Hanging knee raise","Plank","Dead bug","Copenhagen adduction"],["Plank","Dead bug","Slow crunch","Copenhagen adduction"]],
+  ["power","Speed",["Box jump, step down","Medicine ball chest or scoop throw","Broad jump","Sprints"],["Ankle pogo hops","Broad jump","Single-leg hop and stick","A-skips for height"]],
+  ["upper","Upper body",["Barbell bench press","Weighted pull-up or lat pulldown","Seated dumbbell shoulder press","Barbell row"],["Slow push-up, hard variation","Inverted row, controlled","Pike push-up","Dead hang"]],
+  ["full","Full body",["Back squat","Barbell bench press","Barbell row","Romanian deadlift"],["Slow push-up, hard variation","Slow single-leg squat on a slope","Inverted row, controlled","Towel slider hamstring curl"]]
+];
+var CORE=[
+  { n:"Hanging knee raise", sets:"2 x 8–12", tempo:"2-1-1", rest:"90 s", cue:"Hang still, then curl the knees and tuck the hips under. Lower without swinging." },
+  { n:"Plank", sets:"2 x 40 s", tempo:"", rest:"60 s", cue:"Elbows under shoulders. Squeeze the glutes and pull the ribs down. Stop when the hips drop." },
+  { n:"Dead bug", sets:"2 x 8–10 each side", tempo:"2-0-2", rest:"60 s", cue:"Lower back stays flat on the floor. Reach the opposite arm and leg long, then switch." },
+  { n:"Slow crunch", sets:"2 x 12–15", tempo:"3-1-1", rest:"60 s", cue:"Curl the ribs toward the hips. Do not pull on the neck." }
+];
+// "machine" contains "chin", so machine presses were counted as back work
+try{ MUS.forEach(function(m){ if(m[0]==="back") m[1]=/row|pull|pulldown|lat |\bchin|shrug|lever/i; }); }catch(e){}
+var POOL=null;
+function pool(){ if(POOL) return POOL; POOL={}; var own=[]; [styleById(S.profile.style)].concat(STYLES).forEach(function(st){ weekA(st).forEach(function(d){ own=own.concat(d.ex); }); }); weekB().forEach(function(d){ own=own.concat(d.ex.map(function(e){ var x=Object.assign({},e); x._t=1; return x; })); }); own.concat(CORE).forEach(function(e){ if(!POOL[e.n]) POOL[e.n]=e; }); return POOL; }
+var findEx0=findEx; findEx=function(n){ return findEx0(n)||pool()[n]; };
+function P(){ return S.profile; }
+function picks(){ var p=P(); p.picks=p.picks||{}; return p.picks; }
+function save(){
+  // keep an already started log pointing at the workout you switched to (sets stay saved)
+  var d=today(), L=S.train[d], pl=planFor(d); if(L&&pl.day&&L.title!==pl.day.title){ L.title=pl.day.title; try{ mark("train",d); }catch(e){} }
+  saveLocal(); if(typeof CLOUD!=="undefined"&&CLOUD.queue) try{ CLOUD.queue("profile"); }catch(e){} if(typeof mark==="function") try{ mark("profile"); }catch(e){} }
+function clone(d){ return JSON.parse(JSON.stringify(d)); }
+function daysOf(w){ return w==="A"?weekA(styleById(S.profile.style)):weekB(); }
+
+// week: Auto alternates A and B, or stay on one. Stored with a start date so past sessions keep their score.
+var weekFor0=weekFor;
+function weekMode(date){ var h=P().wkHist||[], m=""; for(var i=0;i<h.length;i++) if(h[i][0]<=date) m=h[i][1]; return m; }
+function setWeekMode(m){ var d=today(), h=(P().wkHist||[]).filter(function(x){ return x[0]!==d; }); h.push([d,m]); P().wkHist=h; }
+weekFor=function(date){ var m=weekMode(date); return m==="A"||m==="B"?m:weekFor0(date); };
+
+function bodyDay(key,date,w){
+  var b=BODY.filter(function(x){ return x[0]===key; })[0]; if(!b) return null; var P0=pool();
+  var res=(w==="B"?b[3]:b[2]).map(function(n){ return P0[n]; }).filter(Boolean).map(function(e){ var x=clone(e); delete x._t; return x; });
+  return res.length?{ dow:dow(date), title:b[1], ex:res, picked:true, tendon:w==="B"||undefined }:null;
+}
+var planFor0=planFor;
+planFor=function(date){
+  var base=planFor0(date), pk=picks()[date]; if(!pk) return base;
+  var day=base.day;
+  if(pk.rest) day=null;
+  else if(pk.body) day=bodyDay(pk.body,date,pk.bw||base.week)||day;
+  else if(pk.w){ var src=daysOf(pk.w).filter(function(d){ return d.dow===pk.dow; })[0]; if(src){ day=clone(src); day.dow=dow(date); day.picked=true; } }
+  if(day&&pk.mini){ day=clone(day); day.full=day.ex; day.ex=day.ex.slice(0,2); day.mini=true; }
+  return { week:pk.w||base.week, day:day, days:day?[day].concat(base.days.filter(function(x){ return x.title!==day.title; })):base.days };
+};
+// the 10-minute version saves the day (no missed penalty) and earns RP for the share of the full session you did
+var score0=sessionScore;
+sessionScore=function(d,L,plan,hist,r){ var x=plan&&plan.day; if(x&&x.mini&&x.full&&(!L.title||L.title===x.title)){ var f=Object.assign({},x,{ ex:x.full }); return score0(d,L,Object.assign({},plan,{ day:f, days:[f].concat(plan.days.filter(function(q){ return q.title!==f.title; })) }),hist,r); } return score0(d,L,plan,hist,r); };
+
+// rest swaps are limited to one a week, so choosing stays a choice and not a skip
+function restsThisWeek(d){ var m=mondayOf(d), n=0; for(var i=0;i<7;i++){ var x=addDays(m,i), k=picks()[x]; if(k&&k.rest) n++; } return n; }
+
+function sheet(id,cls){ var d=document.getElementById(id); if(!d){ d=document.createElement("dialog"); d.id=id; d.className="sheet "+cls; document.body.appendChild(d); d.addEventListener("click",function(e){ if(e.target===d) d.close(); }); } return d; }
+function openPick(){
+  var d=today(), dlg=sheet("pkdlg","pkdlg");
+  function draw(){
+    var pk=picks()[d]||{}, wm=weekMode(d)||"auto", cur=planFor(d), rl=restsThisWeek(d)-(pk.rest?1:0);
+    var h='<div class="pkw"><button class="dclose" data-x="1">Done</button><h2>Choose today’s workout</h2><p class="small muted">Your plan is a guide, not a cage. Pick what you will actually do today.</p>';
+    h+='<h4>Which week</h4><div class="pkgrid b3">'+[["auto","Auto","Alternates A and B"],["A","Week A","Gym strength"],["B","Week B","Home tendons"]].map(function(o){ return '<button class="soft pk'+(wm===o[0]?" on":"")+'" data-wm="'+o[0]+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>'; }).join("")+'</div>';
+    ["A","B"].forEach(function(w){
+      h+='<h4>Week '+w+' workouts</h4><div class="pkgrid">'+daysOf(w).map(function(x){ var on=pk.w===w&&pk.dow===x.dow&&!pk.body; return '<button class="soft pk'+(on?" on":"")+'" data-w="'+w+'" data-dow="'+x.dow+'"><b>'+esc(x.title)+'</b><small>'+DAYN[x.dow]+' · '+x.ex.length+' exercises</small></button>'; }).join("")+'</div>';
+    });
+    h+='<h4>Or train one body part'+(weekFor(d)==="B"?" (home version)":" (gym version)")+'</h4><div class="pkgrid b3">'+BODY.map(function(b){ return '<button class="soft pk'+(pk.body===b[0]?" on":"")+'" data-body="'+b[0]+'"><b>'+b[1]+'</b></button>'; }).join("")+'</div>';
+    h+='<h4>Short on time or energy</h4><div class="pkgrid"><button class="soft pk'+(pk.mini?" on":"")+'" data-mini="1"><b>10-minute version</b><small>First 2 exercises. Still counts.</small></button>'+
+      '<button class="soft pk'+(pk.rest?" on":"")+'" data-rest="1"'+(rl>=1&&!pk.rest?' aria-disabled="true"':'')+'><b>Rest today</b><small>'+(rl>=1&&!pk.rest?"Used this week":"1 swap per week")+'</small></button></div>';
+    h+='<div class="chgrow"><button class="soft" data-reset="1">Back to my plan</button></div><p class="small muted" style="margin-top:10px">Today: '+(cur.day?esc(cur.day.title)+(cur.day.mini?", 10-minute version":""):"Rest")+'</p></div>';
+    dlg.innerHTML=h;
+    dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
+    dlg.querySelectorAll("[data-wm]").forEach(function(b){ b.onclick=function(){ setWeekMode(b.dataset.wm==="auto"?"":b.dataset.wm); delete picks()[d]; save(); draw(); render(); }; });
+    dlg.querySelectorAll("[data-w]").forEach(function(b){ b.onclick=function(){ var m=(picks()[d]||{}).mini; picks()[d]={ w:b.dataset.w, dow:+b.dataset.dow, mini:m }; save(); draw(); render(); }; });
+    dlg.querySelectorAll("[data-body]").forEach(function(b){ b.onclick=function(){ var m=(picks()[d]||{}).mini; picks()[d]={ body:b.dataset.body, bw:weekFor(d), mini:m }; save(); draw(); render(); }; });
+    dlg.querySelector("[data-mini]").onclick=function(){ var k=picks()[d]||{}; if(k.rest) k={}; k.mini=!k.mini; picks()[d]=k; save(); draw(); render(); };
+    dlg.querySelector("[data-rest]").onclick=function(){ var k=picks()[d]||{}; if(this.getAttribute("aria-disabled")==="true"){ toast("You have used your rest swap this week. Try the 10-minute version."); return; } picks()[d]=k.rest?{}:{ rest:true }; save(); draw(); render(); };
+    dlg.querySelector("[data-reset]").onclick=function(){ delete picks()[d]; save(); draw(); render(); };
+  }
+  draw(); if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+}
+
+// ---------- discipline: why, when and where, identity votes, never miss twice ----------
+function trained(x){ var L=S.train[x]; if(L&&L.ex&&Object.keys(L.ex).length) return true; return ((S.more&&S.more[x])||[]).some(function(m){ return m.kind==="cardio"||(m.ex&&Object.keys(m.ex).length); }); }
+function votes(){ var n=0; Object.keys(S.train||{}).forEach(function(x){ if(trained(x)) n++; }); Object.keys(S.more||{}).forEach(function(x){ if(!S.train[x]&&trained(x)) n++; }); return n; }
+function weekDone(){ var m=mondayOf(today()), a=0, p=0; for(var i=0;i<7;i++){ var x=addDays(m,i), pl=planFor(x); if(pl.day) p++; if(trained(x)) a++; } return [a,p]; }
+// Reminders about health and effort. Quran: Saheeh International. Hadith: sunnah.com references.
+var REMIND=[
+  ["Your body has a right over you.","Sahih al-Bukhari 5199"],
+  ["The most beloved deed to Allah is the most regular and constant even if it were little.","Sahih al-Bukhari 6464"],
+  ["Indeed, Allah will not change the condition of a people until they change what is in themselves.","Quran 13:11"],
+  ["There are two blessings that many people are deceived into losing: health and free time.","Sahih al-Bukhari 6412"],
+  ["And that there is not for man except that [good] for which he strives.","Quran 53:39"],
+  ["Adhere to whatever brings you benefit, seek the help of Allah, and do not feel helpless.","Sahih Muslim 2664"],
+  ["For indeed, with hardship [will be] ease.","Quran 94:5"],
+  ["A strong believer is better and is more lovable to Allah than a weak believer, and there is good in everyone.","Sahih Muslim 2664"],
+  ["Allah does not charge a soul except [with that within] its capacity.","Quran 2:286"],
+  ["Whoever among you wakes up in the morning secured in his dwelling, healthy in his body, having his food for the day, then it is as if the world has been gathered for him.","Jami at-Tirmidhi 2346 (hasan)"],
+  ["Eat and drink, but be not excessive. Indeed, He likes not those who commit excess.","Quran 7:31"],
+  ["The human does not fill any container that is worse than his stomach.","Jami at-Tirmidhi 2380"],
+  ["So whoever does an atom\u2019s weight of good will see it.","Quran 99:7"]
+];
+function discCard(){
+  var d=today(), y=addDays(d,-1), p=P(), done=trained(d), ypl=planFor(y), ymiss=ypl.day&&!trained(y)&&y>=(p.rankStart||d), wk=weekDone(), ii=p.ii||{}, line=REMIND[diffDays("2026-01-01",d)%REMIND.length];
+  var pl=planFor(d);
+  var h='<div class="card disc"><div class="exh"><h3>Discipline</h3><button class="soft" id="dEdit">Edit</button></div>';
+  if(ymiss&&!done&&pl.day) h+='<div class="nmt"><b>Never miss twice.</b> Yesterday slipped. Today only needs the 10-minute version to keep you on track.</div>';
+  h+='<p class="dq">“'+esc(line[0])+'”<span class="dref">'+esc(line[1])+'</span></p>'+(p.why?'<p class="why">I train '+esc(/^(for|to|because|so)\b/i.test(p.why)?p.why.charAt(0).toLowerCase()+p.why.slice(1):"for "+p.why)+'</p>':'');
+  h+='<div class="dstats"><div><b>'+votes()+'</b><span>times you showed up</span></div><div><b>'+wk[0]+'/'+wk[1]+'</b><span>this week</span></div><div><b>'+(ii.time?esc(ii.time):"Set")+'</b><span>'+(ii.place?esc(ii.place):"your time")+'</span></div></div>';
+  if(!done&&pl.day) h+='<div class="chgrow"><button class="acc" id="dGo">'+(pl.day.mini?"Start the 10 minutes":"Just start")+'</button>'+(pl.day.mini?'':'<button class="soft" id="dMini">Only 10 minutes</button>')+'</div>';
+  else if(done) h+='<p class="small muted">Done today. You kept your word to yourself.</p>';
+  return h+'</div>';
+}
+function openDisc(){
+  var p=P(), ii=p.ii||{}, dlg=sheet("ddlg","ddlg");
+  dlg.innerHTML='<div class="pkw"><button class="dclose" data-x="1">Cancel</button><h2>Your discipline plan</h2><p class="small muted">Decide when and where you will train, then keep it small enough that you cannot say no.</p>'+
+    '<label for="dWhy">Why I train</label><input id="dWhy" maxlength="80" placeholder="For my parents, for my health, to feel strong" value="'+esc(p.why||"")+'">'+
+    '<label for="dTime">I will train at</label><input id="dTime" type="time" value="'+esc(ii.time||"")+'">'+
+    '<label for="dPlace">Where</label><input id="dPlace" maxlength="24" placeholder="Gym, home, park" value="'+esc(ii.place||"")+'">'+
+    '<div class="chgrow" style="margin-top:16px"><button class="acc" id="dSave">Save</button></div></div>';
+  dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
+  dlg.querySelector("#dSave").onclick=function(){ p.why=dlg.querySelector("#dWhy").value.trim().slice(0,80); p.ii={ time:dlg.querySelector("#dTime").value, place:dlg.querySelector("#dPlace").value.trim().slice(0,24) }; save(); dlg.close(); render(); toast("Plan saved. Now keep it."); };
+  if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+}
+
+// ---------- put the controls on Today and Train ----------
+function decorate(){
+  if(VIEW==="today"){
+    var v=document.getElementById("v-today"), m=v&&v.querySelector(".card.mission");
+    if(m&&!m.querySelector(".chg")){
+      var hd=m.querySelector(".exh"), b=document.createElement("button"); b.className="soft chg"; b.textContent="Change"; b.setAttribute("aria-label","Change today’s workout");
+      if(hd) hd.appendChild(b); else m.insertBefore(b,m.firstChild);
+      b.onclick=function(){ if(typeof SFX!=="undefined") SFX.tap(); openPick(); };
+      if(planFor(today()).day&&planFor(today()).day.mini&&hd){ var mb=document.createElement("span"); mb.className="chip"; mb.textContent="10 min"; hd.insertBefore(mb,b); }
+      if(!m.querySelector(".exh")){ var r=document.createElement("div"); r.className="chgrow"; r.innerHTML='<button class="soft" id="restTrain">Train anyway</button>'; m.appendChild(r); r.firstChild.onclick=openPick; }
+    }
+    if(v&&!v.querySelector(".disc")&&m){ var w=document.createElement("div"); w.innerHTML=discCard(); var hl=v.querySelector(".hello"); if(hl) hl.insertAdjacentElement("afterend",w.firstChild); else m.parentNode.insertBefore(w.firstChild,m); 
+      var e=document.getElementById("dEdit"); if(e) e.onclick=openDisc;
+      var g=document.getElementById("dGo"); if(g) g.onclick=function(){ var t=document.getElementById("goTrain"); if(t) t.click(); else tab("train"); };
+      var mi=document.getElementById("dMini"); if(mi) mi.onclick=function(){ var k=picks()[today()]||{}; k.mini=true; delete k.rest; picks()[today()]=k; save(); render(); toast("10 minutes. That is all. Go."); };
+    }
+  }
+  if(VIEW==="train"){
+    var tv=document.getElementById("v-train"), h=tv&&tv.querySelector("h2, .exh h3, h3");
+    if(tv&&!tv.querySelector(".chgT")){ var c=document.createElement("div"); c.className="chgrow chgT"; c.innerHTML='<button class="soft">Change workout, week or body part</button>'; tv.insertBefore(c,tv.firstChild); c.firstChild.onclick=openPick; }
+  }
+}
+var render0=render;
+render=function(){ var r=render0.apply(this,arguments); try{ decorate(); }catch(e){ console.warn(e); } return r; };
+window.openPick=openPick; window.REMIND=REMIND;
+try{ render(); }catch(e){}
+})();
+
+// ===================== v9: 3D movement coach (three.js, loaded only when you open an exercise) =====================
+(function(){
+var loading=null, api=null, MN={chest:"Chest",abs:"Core",lats:"Lats",upperback:"Upper back",delts:"Shoulders",biceps:"Biceps",triceps:"Triceps",forearms:"Forearms",glutes:"Glutes",quads:"Quads",hams:"Hamstrings",calves:"Calves",shins:"Shins",adductors:"Inner thigh"};
+function load(){ if(window.MOVE3D) return Promise.resolve(window.MOVE3D); if(!loading) loading=new Promise(function(ok,no){ var s=document.createElement("script"); s.src="vendor/move3d.js"; s.async=true; s.onload=function(){ window.MOVE3D?ok(window.MOVE3D):no(); }; s.onerror=function(){ loading=null; no(); }; document.head.appendChild(s); }); return loading; }
+function gl(){ try{ var c=document.createElement("canvas"); return !!c.getContext("webgl2"); }catch(e){ return false; } }
+function kill(){ if(api){ try{ api.destroy(); }catch(e){} api=null; } }
+var svgFig=openFig, dlg=document.getElementById("figdlg");
+dlg.addEventListener("close",kill);
+openFig=function(n){
+  if(!gl()) return svgFig(n);
+  kill(); var e=null; try{ var pl=planUI(today()); e=pl.day&&pl.day.ex.filter(function(x){ return x.n===n; })[0]; }catch(x){} e=e||findEx(n)||{n:n};
+  var tmp=document.createElement("div"), fg=FIG.mount(tmp,n), hw=fg.how, body=dlg.querySelector(".dbody");
+  body.innerHTML='<div class="m3"><div class="m3s"></div><div class="m3ph"><i></i><span>Loading 3D</span></div><div class="m3rep"></div><div class="m3hint">Drag to look around</div></div>'+
+    '<div class="m3bar"><button class="soft" data-v="90">Side</button><button class="soft" data-v="0">Front</button><button class="soft" data-v="180">Back</button><button class="soft" data-sp aria-pressed="false">Slow</button><button class="soft" data-pp>Pause</button></div>'+
+    '<h3>'+esc(e.n)+'</h3>'+(e.sets?'<p class="small"><b>'+esc(e.sets)+'</b> · Rest '+esc(e.rest||"")+(e.tempo?' · Tempo '+esc(e.tempo):'')+'</p>':'')+'<div class="m3mus"></div>'+
+    '<div class="eqchips">'+fg.eqTxt.split(" · ").map(function(x){ return '<span>'+esc(x)+'</span>'; }).join("")+'</div>'+
+    (hw?'<ol class="howsteps"><li><b>Set up.</b> '+esc(hw[0])+'</li><li><b>The rep.</b> '+esc(hw[1])+'</li><li><b>Key cue.</b> '+esc(e.cue||hw[2])+'</li></ol>':(e.cue?'<p>'+esc(e.cue)+'</p>':''))+'<p class="note">Glowing muscles are doing the work. The label shows what to do at each moment of the rep. Stop if you feel sharp pain.</p>';
+  if(dlg.showModal){ if(!dlg.open) dlg.showModal(); } else dlg.setAttribute("open","");
+  body.scrollTop=0; dlg.scrollTop=0;
+  var box=body.querySelector(".m3s"), ph=body.querySelector(".m3ph"), rp=body.querySelector(".m3rep");
+  load().then(function(M){
+    if(!dlg.open||!box.isConnected) return; var inf=M.info(n);
+    api=inf&&M.mount(box,n,{ tempo:e.tempo, onPhase:function(t,s){ ph.dataset.p=s.ph; ph.querySelector("span").textContent=t; rp.textContent=inf.kind==="rep"?"Rep "+(s.rep%8+1):""; } });
+    if(!api) throw 0;
+    body.querySelector(".m3mus").innerHTML=inf.mus.map(function(m){ return '<span>'+MN[m]+'</span>'; }).join("");
+    body.querySelectorAll("[data-v]").forEach(function(b){ b.onclick=function(){ api&&api.view(+b.dataset.v); }; });
+    var sl=body.querySelector("[data-sp]"), pp=body.querySelector("[data-pp]");
+    sl.onclick=function(){ var on=sl.getAttribute("aria-pressed")!=="true"; sl.setAttribute("aria-pressed",on); sl.classList.toggle("on",on); api&&api.speed(on?.45:1); };
+    pp.onclick=function(){ var p=api&&api.toggle(); pp.textContent=p?"Pause":"Play"; };
+  }).catch(function(){ kill(); if(dlg.open) svgFig(n); });
+};
+// warm the file up once the app is idle so the first open is instant
+setTimeout(function(){ if(gl()&&!(navigator.connection&&navigator.connection.saveData)){ var l=document.createElement("link"); l.rel="prefetch"; l.href="vendor/move3d.js"; document.head.appendChild(l); } },6000);
+})();
 </script>
 </body>
 </html>
