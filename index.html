@@ -1566,6 +1566,12 @@ button.c-link{background:none!important;border:0!important;box-shadow:none!impor
 :root[data-look=clean][data-look] .sstog i{background:var(--line2)}:root[data-look=clean][data-look] .sstog[aria-checked=true] i{background:var(--acf)}
 :root[data-look=clean][data-look] .ob-logo,:root[data-look=clean][data-look] .oicon,:root[data-look=clean][data-look] #onb .logo,:root[data-look=clean][data-look] #onb img{box-shadow:none!important;filter:none!important}
 :root[data-look=clean][data-look] .glogo{box-shadow:none}:root[data-look=clean][data-look] .gaur{display:none}
+:root{--win:#2bb8f7;--onwin:#04202e}:root[data-look=clean][data-look].lt{--win:#0879b8;--onwin:#fff}
+:root[data-look=clean][data-look] .s3.done .chk,:root[data-look=clean][data-look].lt .s3.done .chk{background:var(--win)}:root[data-look=clean][data-look] .s3.done .chk svg{stroke:var(--onwin)}
+:root[data-look=clean][data-look] .c-wk .dn i{background:var(--win);border-color:var(--win)}:root[data-look=clean][data-look] .quest.done .qc{background:var(--win);border-color:var(--win);color:var(--onwin)}
+.c-chase b{color:var(--ink);font-weight:650}
+.cred{font-size:12.5px;line-height:1.5;color:var(--ink2);margin:12px 0 4px}.cred a{color:inherit;text-decoration:underline}
+#mixdlg .cred{padding:0 16px 12px}
 </style></head>
 <body>
 <div class="wall" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="wc"></i><i class="wa"></i><i class="wp"></i><i class="wp2"></i><i class="wg"></i></div><div id="loader" aria-hidden="true"><svg class="lcur" preserveAspectRatio="none"><path fill-rule="evenodd"/></svg><div class="lfx"><i class="lb a"></i><i class="lb b"></i><i class="ld" style="--x:6%;--d:0.0s;--s:7.5s"></i><i class="ld" style="--x:14%;--d:2.1s;--s:9.0s"></i><i class="ld" style="--x:23%;--d:4.3s;--s:6.8s"></i><i class="ld" style="--x:31%;--d:1.2s;--s:8.4s"></i><i class="ld" style="--x:40%;--d:3.6s;--s:7.2s"></i><i class="ld" style="--x:49%;--d:0.6s;--s:9.6s"></i><i class="ld" style="--x:58%;--d:2.8s;--s:6.5s"></i><i class="ld" style="--x:66%;--d:5.0s;--s:8.8s"></i><i class="ld" style="--x:75%;--d:1.7s;--s:7.8s"></i><i class="ld" style="--x:84%;--d:3.9s;--s:9.2s"></i><i class="ld" style="--x:92%;--d:0.9s;--s:8.1s"></i><i class="ld" style="--x:19%;--d:6.1s;--s:8.0s"></i><i class="ld" style="--x:53%;--d:6.8s;--s:7.0s"></i><i class="ld" style="--x:88%;--d:5.6s;--s:7.4s"></i></div><div class="lwrap"><div class="l9"><div class="l9in"><canvas class="lglow"></canvas><canvas class="lund"></canvas><div class="lliq"><div class="llv"><i class="lw b"></i><i class="lw f"></i><i class="lbody"></i><i class="lbb" style="--x:78%;--d:0.00s;--s:1.90s;--r:2.4px"></i><i class="lbb" style="--x:86%;--d:0.70s;--s:2.40s;--r:1.6px"></i><i class="lbb" style="--x:74%;--d:1.30s;--s:2.10s;--r:1.9px"></i><i class="lbb" style="--x:82%;--d:0.35s;--s:2.80s;--r:1.3px"></i><i class="lbb" style="--x:30%;--d:1.00s;--s:2.60s;--r:1.7px"></i><i class="lbb" style="--x:55%;--d:0.20s;--s:2.20s;--r:1.5px"></i><i class="lbb" style="--x:90%;--d:1.60s;--s:2.00s;--r:2.0px"></i></div><i class="lsh"></i></div><canvas class="lov"></canvas></div></div></div><div class="ltxt">TRAIN9</div></div>
@@ -2521,6 +2527,7 @@ var CARDIO_DAYS = {
 
 // ---------- Ledger: replays all history to compute RP, rank and XP ----------
 var RP_RULES = {
+  comeback: 10, comebackFrom: "2026-12-30",
   session: 20, partialMin: 6, entryBy: function(idx){ return RANKS[Math.min(7,Math.floor(idx/3))].entry; },
   pr: 5, prCap: 15, improve: 2, improveCap: 8, drop: -2, dropCap: -6, rirHit: 1, rirCap: 4,
   cardio: 14, cardioLong: 4,
@@ -2587,6 +2594,8 @@ function ledger(upto){
       var gain = (sc.rp>0? sc.rp*mult : sc.rp) - entry;
       if(entry) sc.lines.push(["Ranked entry cost ("+rankOf(st.idx).r.name+")", -entry]);
       if(mult>1) sc.lines.push(["Placement session "+(st.placements+1)+"/"+RP_RULES.placements+": RP doubled", 0]);
+      // first session back after a miss pays a bonus, always less than the miss cost
+      if(st.slip&&sc.rp>0){ if(d>=RP_RULES.comebackFrom){ gain+=st.slip; sc.lines.push(["Back after a miss", st.slip]); } st.slip=0; }
       applyRP(st, gain, d, (L.title||"Session"), sc.lines, "session");
       st.xp+=sc.xp; st.sessions++; st.prs+=sc.prs.length; if(plan.day) weekDone++;
       if(st.placements<RP_RULES.placements) st.placements++;
@@ -2594,7 +2603,7 @@ function ledger(upto){
     } else if(plan.day && isPast && d>=startR){
       if(sick){ st.events.push({d:d,rp:0,t:"Rest day protected (sick or injured)",k:"protect"}); }
       else if(st.shields>0){ st.shields--; st.events.push({d:d,rp:0,t:"Missed "+plan.day.title+". Shield used",k:"shield"}); st.streak=0; }
-      else { var pen=plan.day.cardioDay?-8:RP_RULES.missed; applyRP(st, pen, d, "Missed "+plan.day.title, [["Missed scheduled "+(plan.day.cardioDay?"cardio":"workout"), pen]], "miss"); st.streak=0; }
+      else { var pen=plan.day.cardioDay?-8:RP_RULES.missed; applyRP(st, pen, d, "Missed "+plan.day.title, [["Missed scheduled "+(plan.day.cardioDay?"cardio":"workout"), pen]], "miss"); st.streak=0; st.slip=plan.day.cardioDay?5:RP_RULES.comeback; }
     }
     // nutrition, scored once the day is over
     if(isPast && d>=startR){
@@ -3574,15 +3583,15 @@ var SFX=(function(){
 
 // ---------- background music: original Train9 theme, streamed and looped ----------
 var MUSIC=(function(){
-  var el=null, node=null, g=null, routed=false, on=false, resume=false, VOL=0.34, TRACKS={ afterglow:["t9-mix-afterglow.m4a","Afterglow"], neon:["t9-mix-neon.m4a","Neon Daydream"], rage:["t9-mix-rage.m4a","Prism Rage"], reboot:["t9-theme3.m4a","Train9 Reboot"], dream:["t9-theme2.m4a","Train9 Dream"] };
-  // "auto" follows rank: Afterglow below Diamond, Prism Rage from Diamond up
-  function cur(){ var t=S.profile.track; if(t&&t!=="auto"&&TRACKS[t]) return t; try{ return rankGroup(LED().idx)>=4?"rage":"afterglow"; }catch(e){ return "afterglow"; } }
+  var el=null, node=null, g=null, routed=false, on=false, resume=false, VOL=0.34, TRACKS={ kaleidoscope:["escp-kaleidoscope.m4a","Kaleidoscope","e s c p"], neonoir:["escp-neo-noir.m4a","Neo-Noir","e s c p"], dreamwalking:["escp-dreamwalking.m4a","Dreamwalking","e s c p"], quasarise:["escp-quasarise.m4a","Quasarise","e s c p"], afterglow:["t9-mix-afterglow.m4a","Afterglow"], neon:["t9-mix-neon.m4a","Neon Daydream"], rage:["t9-mix-rage.m4a","Prism Rage"], reboot:["t9-theme3.m4a","Train9 Reboot"], dream:["t9-theme2.m4a","Train9 Dream"] };
+  // "auto" follows rank: Kaleidoscope below Diamond, Neo-Noir from Diamond up
+  function cur(){ if(!S.profile.mus2){ S.profile.mus2=1; S.profile.track="auto"; } var t=S.profile.track; if(t&&t!=="auto"&&TRACKS[t]) return t; try{ return rankGroup(LED().idx)>=4?"neonoir":"kaleidoscope"; }catch(e){ return "kaleidoscope"; } }
   function want(){ return S.profile.music!==false; }
   function A(){ try{ return FX.unlock&&FX.unlock(); }catch(e){ return null; } }
   function make(){ if(!el){ el=new Audio(); window.__t9music=el; el.src=TRACKS[cur()][0]; el.loop=true; el.preload="auto"; el.setAttribute("playsinline",""); } return el; }
   function route(){ if(routed) return; var a=A(); if(a&&a.createMediaElementSource){ try{ node=a.createMediaElementSource(make()); g=a.createGain(); g.gain.value=0.0001; node.connect(g); g.connect(a.destination); routed=true; }catch(e){} } }
   function level(v,sec){ var a=A(); if(routed&&g&&a){ g.gain.cancelScheduledValues(a.currentTime); g.gain.setValueAtTime(Math.max(0.0001,g.gain.value),a.currentTime); g.gain.exponentialRampToValueAtTime(Math.max(0.0001,v),a.currentTime+sec); } else if(el){ try{ el.volume=Math.max(0,Math.min(1,v*2.2)); }catch(e){} } }
-  function meta(){ try{ if("mediaSession" in navigator&&window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({ title:TRACKS[cur()][1], artist:"Train9", artwork:[{ src:"t9x-icon-512.png", sizes:"512x512", type:"image/png" }] }); }catch(e){} }
+  function meta(){ try{ if("mediaSession" in navigator&&window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({ title:TRACKS[cur()][1], artist:TRACKS[cur()][2]||"Train9", artwork:[{ src:"t9x-icon-512.png", sizes:"512x512", type:"image/png" }] }); }catch(e){} }
   function start(){ if(on||!want()) return; make(); route(); on=true; var p=el.play(); if(p&&p.catch) p.catch(function(){ on=false; btn(); }); level(VOL,2.5); meta(); btn(); }
   function stop(){ on=false; level(0.0001,0.6); setTimeout(function(){ if(!on&&el) el.pause(); },700); btn(); }
   function duck(d){ if(on) level(d?VOL*0.12:VOL,0.35); }
@@ -4935,7 +4944,11 @@ document.addEventListener("click",function(e){
 
 // ---------- lobby mix picker ----------
 var MIXES=[
-  { id:"auto", name:"Auto", sub:"Afterglow until Diamond, then Prism Rage", art:"conic-gradient(from 200deg,#ff6e96,#ffbe64,#fff582,#78ffbe,#6ec8ff,#a082ff,#ff6e96)" },
+  { id:"auto", name:"Auto", sub:"Kaleidoscope until Diamond, then Neo-Noir", art:"linear-gradient(135deg,#0c6478,#121617)" },
+  { id:"kaleidoscope", name:"Kaleidoscope", sub:"e s c p. Upbeat synth and funk, 128 BPM.", art:"linear-gradient(135deg,#f0b24a,#a3372f)" },
+  { id:"neonoir", name:"Neo-Noir", sub:"e s c p. Dark cyberpunk with a trap beat, 128 BPM.", art:"linear-gradient(135deg,#3a4a78,#0b0d14)" },
+  { id:"dreamwalking", name:"Dreamwalking", sub:"e s c p. Retro electro, 105 BPM.", art:"linear-gradient(135deg,#5b8f7c,#1d2a33)" },
+  { id:"quasarise", name:"Quasarise", sub:"e s c p. Calm synthwave, slow build, 104 BPM.", art:"linear-gradient(135deg,#8a7ab0,#20243a)" },
   { id:"afterglow", name:"Afterglow", sub:"Nostalgic plucked guitar, dreamy wordless hook, slow-burn 808s. Beat switch halfway.", art:"linear-gradient(135deg,#ff9a6b,#7a3b8f 60%,#1b1030)" },
   { id:"neon", name:"Neon Daydream", sub:"Bright 2010s summer synth-pop that tape-stops into a melodic trap beat switch.", art:"linear-gradient(135deg,#7af0ff,#ff7ad9 55%,#3b1a6b)" },
   { id:"rage", name:"Prism Rage", sub:"Slowed dreamy intro, then rage bells, fast hats and a dark switch-up.", art:"linear-gradient(135deg,#ff5a7a,#7b2bff 55%,#0b0618)" },
@@ -4959,7 +4972,7 @@ function mixWire(root){
 function openMixes(){
   var dlg=document.getElementById("mixdlg");
   if(!dlg){ dlg=document.createElement("dialog"); dlg.id="mixdlg"; dlg.className="sheet"; dlg.setAttribute("aria-label","Lobby mix"); document.body.appendChild(dlg); dlg.onclick=function(e){ if(e.target===dlg) dlg.close(); }; }
-  dlg.innerHTML='<div class="mixhd"><button class="dclose" data-x="1" style="float:right">Done</button><h2>Lobby mix</h2><p>Original Train9 mixes. Tap one to hear it, it stays as your lobby music.</p></div><div class="mixes"></div>';
+  dlg.innerHTML='<div class="mixhd"><button class="dclose" data-x="1" style="float:right">Done</button><h2>Lobby mix</h2><p>Tap one to hear it. It stays on as your music.</p></div><div class="mixes"></div>';
   var box=dlg.querySelector(".mixes"); box.innerHTML=mixListHtml(); mixWire(box);
   dlg.querySelector("[data-x]").onclick=function(){ dlg.close(); };
   if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
@@ -5263,7 +5276,7 @@ var CLOUD=(function(){
 })();
 
 // ---------- Instant updates ----------
-var APP_VERSION="2026.12.30-0125";
+var APP_VERSION="2026.12.30-0455";
 var UPD=(function(){
   var reg=null, busy=false;
   function reloadOnce(v){ try{ if(sessionStorage.getItem("t9reload")===v) return; sessionStorage.setItem("t9reload",v); }catch(e){} location.reload(); }
@@ -5564,6 +5577,65 @@ function tidy(){
 }
 var render1=render; render=function(){ var r=render1.apply(this,arguments); try{ tidy(); }catch(e){ console.warn(e); } return r; };
 var rt=rTrain; rTrain=function(){ var r=rt.apply(this,arguments); try{ tidy(); }catch(e){} return r; };
+try{ render(); }catch(e){ console.warn(e); }
+})();
+
+// ===================== v11: interface sounds, music credits, the person just ahead, feedback sized to effort =====================
+(function(){
+// ---- small sounds. Samples: Kenney, Interface Sounds (CC0). One file, played in slices ----
+var MAP={tab:[0,.0624],tap:[.1124,.0116],tick:[.174,.045],on:[.269,.1582],off:[.4772,.1408],open:[.668,.148],close:[.866,.148],back:[1.0641,.0914],drop:[1.2055,.1321]};
+var VOLS={tab:.2,tap:.26,tick:.2,on:.2,off:.17,open:.13,close:.11,back:.18,drop:.2};
+var raw=null, buf=null, bus=null, last=0;
+fetch("vendor/ui.wav").then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ raw=b; }).catch(function(){});
+function ac(){ if(S.profile.sound===false) return null; try{ return FX.unlock&&FX.unlock(); }catch(e){ return null; } }
+function ready(a){ if(!buf&&raw){ var r=raw; raw=null; try{ a.decodeAudioData(r,function(b){ buf=b; },function(){}); }catch(e){} } return buf; }
+document.addEventListener("pointerdown",function(){ var a=ac(); if(a) ready(a); },true);
+function play(k){
+  var a=ac(), now=performance.now(); if(!a||!ready(a)||now-last<60) return; last=now;
+  if(!bus){ bus=a.createGain(); bus.gain.value=1; bus.connect(a.destination); }
+  var s=a.createBufferSource(), g=a.createGain(), m=MAP[k]; s.buffer=buf; s.playbackRate.value=.97+Math.random()*.06; g.gain.value=VOLS[k]; s.connect(g); g.connect(bus); s.start(0,m[0],m[1]+.01); UI.log.push(k); if(UI.log.length>40) UI.log.shift();
+}
+var UI=window.UISND={ play:play, log:[], ready:function(){ return !!buf; } };
+// the reward sounds win over a click that lands at the same moment
+["check","uncheck","complete","swoosh","weigh","whoosh"].forEach(function(k){ var f=SFX[k]; SFX[k]=function(){ last=performance.now(); return f.apply(SFX,arguments); }; });
+SFX.tap=function(){};
+var DP=window.HTMLDialogElement&&HTMLDialogElement.prototype;
+if(DP&&DP.showModal){ var sm=DP.showModal, cl=DP.close; DP.showModal=function(){ var r=sm.apply(this,arguments); play("open"); return r; }; DP.close=function(){ if(this.open) play("close"); return cl.apply(this,arguments); }; }
+// decided after the button has done its job, so a tick or a sheet opening is never doubled up
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("button,a[href],summary,[role=button],[role=switch],input[type=checkbox]"); if(!t||t.disabled) return;
+  if(t.getAttribute("role")==="switch"){ play(t.getAttribute("aria-checked")==="true"?"on":"off"); return; }
+  if(t.closest("nav.tabs")||t.closest("[role=tablist]")){ play("tab"); return; }
+  if(t.tagName==="SUMMARY"){ play(t.parentNode.open?"back":"drop"); return; }
+  if(t.matches("[data-dv],[data-bw],[data-nd],[data-rir]")){ play("tick"); return; }
+  play("tap");
+});
+document.addEventListener("change",function(e){ if(e.target.tagName==="SELECT") play("tick"); });
+
+// ---- visual reward: quiet for one set, bigger for a finished exercise, bright only when something was earned ----
+var b0=VFX.burst; VFX.burst=function(el,o){ o=Object.assign({},o||{}); if(S.profile.look!=="glass"){ if(!o.cols) o.cols=[getComputedStyle(document.documentElement).getPropertyValue("--win").trim()||"#25b4f5","#ffffff"]; if(!o.n){ o.n=8; o.power=3.2; o.ring=3; } } return b0(el,o); };
+
+// ---- the person just ahead ----
+function chase(){
+  var box=document.querySelector("#v-today .c-rank"); if(!box||!CLOUD.user()) return;
+  CLOUD.fetchBoard(function(rows){
+    box=document.querySelector("#v-today .c-rank"); if(!rows||!box||box.querySelector(".c-chase")) return;
+    var me=seasonRP(), up=rows.filter(function(r){ return (r.season_rp|0)>me; }).sort(function(a,b){ return a.season_rp-b.season_rp; })[0], tx="";
+    if(up){ var gap=(up.season_rp|0)-me; tx="<b>"+esc(String(up.name||"Someone").slice(0,24))+"</b> is "+gap+" RP ahead of you."+(gap<=20?" One good session closes it.":""); }
+    else if(rows.length&&me>0) tx="You’re first this season. Keep it.";
+    if(!tx) return;
+    var p=document.createElement("p"); p.className="c-note c-chase"; p.innerHTML=tx; box.appendChild(p);
+  });
+}
+var t0=rToday; rToday=function(){ var r=t0.apply(this,arguments);
+  try{ chase(); var m=document.querySelector("#v-today .c-miss"); if(m) m.textContent=LED().slip?"Yesterday slipped, that’s fine. Train today for "+LED().slip+" bonus RP. Ten minutes counts.":"Yesterday slipped, that’s fine. Your shield covered it. Ten minutes today keeps you going."; }catch(e){ console.warn(e); } return r; };
+
+// ---- credits ----
+var L4="https://creativecommons.org/licenses/by/4.0/";
+var CRED='<p class="cred">Music: Kaleidoscope, Neo-Noir, Dreamwalking and Quasarise by <a href="https://www.escp.space" target="_blank" rel="noopener">e s c p</a> (<a href="https://escp-music.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>), licensed under <a href="'+L4+'" target="_blank" rel="noopener">CC BY 4.0</a>. Volume levelled, silence trimmed and converted for the app. Other mixes are Train9 originals. Button sounds by <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a>, CC0.</p>';
+function cred(){ var m=document.getElementById("mixInl"); if(m&&!m.parentNode.querySelector(".cred")) m.insertAdjacentHTML("afterend",CRED); }
+var r0_=render; render=function(){ var r=r0_.apply(this,arguments); try{ cred(); }catch(e){} return r; };
+var o0=openMixes; openMixes=function(){ var r=o0.apply(this,arguments), d=document.getElementById("mixdlg"); if(d&&!d.querySelector(".cred")) d.insertAdjacentHTML("beforeend",CRED); return r; };
 try{ render(); }catch(e){ console.warn(e); }
 })();
 </script>
